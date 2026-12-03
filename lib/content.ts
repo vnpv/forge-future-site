@@ -386,7 +386,7 @@ export const homeExploreLinks = [
     tag: "Менторська програма",
     title: "Менторська програма 14-19",
     desc: "2 місяці, власний міні-бізнес, результат щотижня. Розбір 20 хвилин.",
-    badge: "Старт 7 грудня",
+    badge: "Наступна група: дата в січні",
     large: true,
   },
   {
@@ -521,8 +521,7 @@ export const programNotFor = {
 } as const;
 
 /** Дата старту найближчого потоку - в одному місці, щоб не розходилась між секціями */
-export const PROGRAM_START_DATE = "7 грудня 2026";
-export const PROGRAM_APPLY_DEADLINE = "29 листопада 2026";
+export const PROGRAM_START_DATE = "дату оголосимо в січні";
 
 /** Дорожчі факти замість розмитого "від $1000...". */
 export const programFormat = {
@@ -532,7 +531,6 @@ export const programFormat = {
     { label: "Вік", value: "14-19 років" },
     { label: "Місць у потоці", value: "До 10 учасників" },
     { label: "Старт потоку", value: PROGRAM_START_DATE },
-    { label: "Набір до", value: PROGRAM_APPLY_DEADLINE },
     {
       label: "Вартість",
       value: "$1000 / $1500 / $2000 за потік - три пакети нижче",
@@ -675,7 +673,7 @@ export const generalFaqs = [
   },
   {
     q: "Як записатися на менторську програму?",
-    a: "Починаємо з розбору на 20 хвилин: ви пишете в Telegram, обираємо час. Після розбору місце за вами 48 годин. Старт потоку 7 грудня 2026.",
+    a: "Починаємо з розбору на 20 хвилин: ви пишете в Telegram, обираємо час. Дату старту наступної групи оголосимо в січні.",
     href: "/program" as const,
   },
   {

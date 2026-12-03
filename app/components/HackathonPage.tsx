@@ -278,7 +278,7 @@ export default function HackathonPage({ h }: { h: Hackathon }) {
               { k: "Формат", v: "8 тижнів", s: "одна зустріч на тиждень" },
               { k: "Навантаження", v: "від 7 год", s: "на тиждень" },
               { k: "Група", v: "до 10", s: "і особистий наставник" },
-              { k: "Старт", v: PROGRAM_START_DATE.replace(" 2026", ""), s: "2026 рік" },
+              { k: "Старт", v: "Скоро", s: PROGRAM_START_DATE },
             ].map((f) => (
               <div key={f.k} className="bg-[var(--color-background)] px-4 py-4">
                 <dt className="text-[11px] font-semibold uppercase tracking-widest text-[var(--color-muted-2)]">{f.k}</dt>
