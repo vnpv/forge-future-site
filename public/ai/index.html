@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Консультація з ШІ для підприємців — Іван Первой, Forge Future</title><meta name="description" content="Одна зустріч: беремо задачу вашого бізнесу й навчаємо ШІ її робити. Програмувати не треба. Платите після зустрічі, скільки вона для вас варта."><meta property="og:title" content="ШІ у вас уже є. А роботу досі робите ви"><meta property="og:description" content="Консультація з Іваном Первой: одну задачу бізнесу віддаємо ШІ. Не допомогло? Не платите."><meta property="og:image" content="https://forge-future.com/ai/media/ivan-hero.jpg"><meta property="og:url" content="https://forge-future.com/ai"><link rel="icon" href="/icon.svg">
+
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111214;--s:#17181b;--s2:#1f2226;--ink:#f1ede4;--mut:#b9b5ab;--a:#5ee0d0;--line:#ffffff1f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.logo,.big{font-family:Unbounded,Onest,sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(33px,4.3vw,56px)}h2{font-size:clamp(27px,4vw,44px)}h3{font-size:19px;line-height:1.3;margin:0}
+p{margin:0}img,video{max-width:100%;display:block}a{color:inherit}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.alt{background:var(--s)}.lead{font-size:clamp(18px,2vw,21px);color:var(--mut);max-width:60ch;margin-top:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.flip>:first-child{order:2}
+.ph{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px}.wide{aspect-ratio:3/2}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:12px 24px;background:var(--a);color:#0d1513;font-weight:700;text-decoration:none;border:0;border-radius:4px;font-size:17px;font-family:inherit;cursor:pointer;margin:26px 18px 0 0}
+.btn:hover{background:#86ebdf}.btn:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,.sw button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.txt{display:inline-flex;min-height:44px;align-items:center;margin:26px 18px 0 0;color:var(--a)}
+header{position:sticky;top:0;z-index:9;background:#111214f2;border-bottom:1px solid var(--line);padding:10px max(5vw,16px);display:flex;gap:16px;align-items:center;justify-content:space-between}
+.logo{font-size:14px;font-weight:500;display:flex;gap:10px;align-items:center;text-decoration:none}.logo:before{content:"";width:20px;height:18px;background:var(--a);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.sw{display:flex;border:1px solid var(--line);border-radius:4px}.sw button{min-height:44px;padding:0 16px;background:none;border:0;color:var(--mut);font:600 15px Onest,sans-serif;cursor:pointer}.sw [aria-pressed=true]{background:var(--ink);color:#111214}
+ul.k{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}ul.k li{padding-left:30px;position:relative}ul.k li:before{content:"";position:absolute;left:0;top:.45em;width:14px;height:13px;background:var(--a);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.hero{padding-top:clamp(32px,5vw,64px)}
+/* чатик → агент */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:18px;margin-top:44px}
+.win{background:#0b0b0c;border:1px solid var(--line);border-radius:8px;overflow:hidden}.win>b{display:block;padding:12px 18px;background:var(--s2);font-size:15px}
+.win .b{padding:18px;display:grid;gap:10px;font-size:15.5px;align-content:start}.q{background:var(--s2);padding:10px 14px;border-radius:8px;justify-self:end;max-width:90%}.r{color:var(--mut)}
+.st{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px}.st:before{content:"✓";color:var(--a);font-weight:700}
+.st{animation:in .4s both;animation-delay:calc(var(--i)*.5s)}@keyframes in{from{opacity:.25}to{opacity:1}}
+.note{font-size:14px;color:var(--mut);margin-top:12px}
+.teen{padding-block:32px}.teen .in{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}.teen .txt{margin:0}.tag{color:var(--a);font-weight:600;margin-bottom:12px}.top{align-items:start;margin-top:36px}
+.chk{border:0;margin:0;background:var(--s2);border-radius:6px;padding:clamp(20px,3vw,32px)}.chk legend{float:left;width:100%;font-weight:700;font-size:19px;margin-bottom:8px;padding:0}.chk label,.rdy{display:flex;gap:14px;align-items:center;min-height:52px;font-weight:500;font-size:17px;clear:both;cursor:pointer}.chk label{border-top:1px solid var(--line)}.chk input,.rdy input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--a);margin:0}.chk p{color:var(--mut);margin-top:12px}.rdy[hidden]{display:none}.rdy a{color:var(--a)}
+select{font:16px Onest,sans-serif;padding:12px;background:#0b0b0c;border:1px solid #ffffff40;border-radius:4px;color:var(--ink);min-height:48px;width:100%}select:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* ціна за цінністю */
+.pay{background:var(--a);color:#0d1513}.pay .lead{color:#17322e}.pay .why{margin-top:22px;max-width:60ch;font-size:18px}
+/* кейс */
+blockquote{margin:0;font:700 clamp(27px,3.8vw,44px)/1.2 Unbounded,sans-serif;text-wrap:balance}blockquote footer{font:400 15.5px Onest,sans-serif;color:var(--mut);margin-top:14px}
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}.reels video{width:100%;aspect-ratio:9/16;border-radius:8px;background:#000;object-fit:cover}.reels p{margin-top:10px;color:var(--mut);font-size:15.5px}
+.les{counter-reset:l;list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}.les.one{grid-template-columns:minmax(0,1fr);margin-top:18px}.les.one li{padding:11px 0}.les li{border-top:1px solid var(--line);padding:16px 0}.les span{display:block;color:var(--mut);font-size:15.5px}
+.risk{margin-top:22px;max-width:46ch;font-size:18px}.risk b{color:var(--a)}
+.story{display:grid;gap:16px;font-size:clamp(18px,1.9vw,20px)}.r{color:var(--mut)}.h{margin-top:20px}.h+.r{margin-top:6px}.sig{margin-top:28px;color:var(--mut)}.sig b{color:var(--ink)}
+.steps{list-style:none;counter-reset:s;margin:28px 0 0;padding:0}.steps li{counter-increment:s;position:relative;padding:16px 0 16px 46px;border-top:1px solid var(--line)}.steps li:before{content:counter(s);position:absolute;left:0;top:13px;font:700 24px Unbounded,sans-serif;color:var(--a)}.steps p{color:var(--mut);margin-top:4px}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px;margin-top:36px}.qa h3{font-size:22px}.qa p{color:var(--mut);margin-top:6px}
+.ps{margin-top:48px!important;font-size:clamp(19px,2.2vw,24px);line-height:1.4}.fonly{display:none}.fm .fonly{display:block}
+/* сторінки й відгуки */
+.view[hidden]{display:none}.back{padding:18px max(5vw,16px) 0}.back .in{display:flex}.back .txt{margin:0}.view>.back+section{padding-top:clamp(20px,3vw,36px)}
+.rev{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.rev li{background:var(--s);border-radius:6px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:18px;justify-content:space-between}.rev .t{font-size:clamp(18px,1.8vw,21px);line-height:1.45}.rev b{display:block}.rev span{color:var(--mut);font-size:15.5px}.rev .no{background:none;border:1px dashed #ffffff3d;padding-block:16px}.rev .no b{font-weight:600}
+.more{list-style:none;margin:28px 0 0;padding:0}.more a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:6px 24px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line);text-decoration:none}.more a:after{content:"→";color:var(--a)}.more a:hover b{color:var(--a)}.more span{color:var(--mut)}.more h2,.sm{font-size:clamp(21px,2.4vw,28px)}
+/* воронка */
+.f{display:none;margin-top:44px;background:#f1ede4;color:#17181b;border-radius:6px;padding:clamp(18px,3vw,32px)}.fm .f{display:block}.fm section[data-f=consulting]{padding-bottom:72px!important}.f h3{margin-bottom:12px}
+.f dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}.f dl div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid #17181b2b;font-size:15.5px;line-height:1.45}.f dt{font-weight:700}.f dd{margin:0}.f .z{background:#ffe28a;grid-column:1/-1;padding-inline:10px}
+.mod{display:none}.fm .mod{display:block}.mod a{color:#17181b}
+form{display:grid;gap:16px;background:var(--s);padding:clamp(20px,3vw,32px);border-radius:6px}label{display:grid;gap:6px;font-weight:600;font-size:15.5px}input,textarea{font:16px Onest,sans-serif;padding:12px;background:#0b0b0c;border:1px solid #ffffff40;border-radius:4px;color:var(--ink);min-height:48px;width:100%}.alt form{background:var(--s2)}form .btn{margin:4px 0 0;justify-content:center}
+footer.end{padding:32px max(5vw,16px);border-top:1px solid var(--line);color:var(--mut);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+@media(max-width:820px){.rev{grid-template-columns:minmax(0,1fr);gap:12px}.more a{grid-template-columns:minmax(0,1fr) auto}.more span{grid-row:2}.two,.qa,.demo,.les,.f dl{grid-template-columns:minmax(0,1fr)}.flip>:first-child{order:0}.ph{aspect-ratio:4/4.2}.wide{aspect-ratio:3/2}.reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.reels figure{flex:0 0 72%;scroll-snap-align:start}.txt{margin:10px 0 0}}
+.reels figure{margin:0}
+@media(max-width:480px){.f dl div{grid-template-columns:minmax(0,1fr);gap:2px}.logo{font-size:12px}.sw button{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><a class="logo" href="#golovna">Forge Future</a><a class="txt" href="#zapys" style="margin:0">Записатися</a></header>
+<main>
+<div class="view" id="golovna">
+<section class="band hero"><div class="in two"><div><h1>ШІ у вас уже є.<br>А роботу досі робите&nbsp;ви</h1><p class="lead">Приходьте на консультацію. Візьмемо одну задачу вашого бізнесу й навчимо ШІ її робити. Програмувати не треба.</p><a class="btn" href="#zapys">Записатися на консультацію</a><p class="risk">Платите після зустрічі, скільки вона для вас варта. <b>Не допомогло? Не платите.</b></p></div>
+ <img class="ph" src="/ai/media/ivan-hero.jpg" alt="Іван Первой"></div></section>
+
+<section class="band alt" id="yak"><div class="in two"><img class="ph wide" src="/ai/media/consult.jpg" alt="Іван розмовляє з підприємцем"><div><h2>Одна зустріч. Ви, я і ваш компʼютер</h2><ol class="steps"><li><h3>Розповідаєте про свій день</h3><p>Що робите самі, хоча давно набридло.</p></li><li><h3>Беремо одну таку задачу</h3><p>Налаштовуємо під неї ШІ. Ви пробуєте, я поруч.</p></li><li><h3>Ідете зі списком</h3><p>Що віддати ШІ наступним і як це зробити без мене.</p></li></ol></div></div></section>
+
+<section class="band" id="vidhuky"><div class="in"><h2>Що кажуть підприємці</h2><ul class="rev"><li><p class="t">«Дослухався до твоїх порад щодо ШІ. Те, що я міг робити 2 години, він робить за 10 хвилин»</p><p><b>Олександр</b><span>Лікар, власник клініки</span></p></li><li><p class="t">«Я в шоці. Воно ще й продає, прикинь»</p><p><b>Євген</b><span>Власник магазину для саду. Про рекламу, яку запустив після наших зустрічей</span></p></li></ul></div></section>
+
+<section class="band pay" id="price"><div class="in"><h2>Скільки коштує? Скажете самі після зустрічі</h2><p class="lead">Стало легше: платите стільки, скільки це для вас варте. Не стало: не платите. Хочете одразу? Теж можна.</p></div></section>
+
+<section class="band" id="zapys"><div class="in two"><div><h2>Яку роботу віддасте першою?</h2><p class="lead">Напишіть, як є. Прочитаю сам і відповім у Telegram.</p><p class="sig"><b>Іван Первой</b><br>15 років в IT. Був продакт-менеджером і CEO. Тепер щодня віддаю роботу ШІ.</p></div><form class="pf"><label>Що набридло робити самому?<textarea rows="3" required placeholder="Наприклад: щовечора відповідаю клієнтам"></textarea></label><label>Ваш Telegram<input required></label><label>Як вас звати<input autocomplete="name"></label><label class="rdy"><input type="checkbox" id="ready" required><span>Claude Code вже стоїть на моєму компʼютері</span></label><p class="note" style="margin:0">Ще ні? <a href="#kurs" style="color:var(--a)">Ось безкоштовний курс</a>. Пройдіть його до зустрічі.</p><button class="btn">Записатися на консультацію</button><p class="note ok" role="status"></p></form></div>
+ </section>
+
+<section class="band alt" id="more" style="padding-block:48px"><div class="in"><h2 class="sm">Ще у Forge Future</h2><ul class="more"><li><a href="#rozbir"><b>Розбір бізнесу</b><span>Після консультації</span></a></li><li><a href="#video"><b>Ролики зі ШІ</b><span>Зробимо за вас або навчимо</span></a></li><li><a href="#hakaton"><b>Хакатон</b><span>Новий продукт за 2 дні</span></a></li><li><a href="https://forge-future.com/program"><b>Forge Future Teens</b><span>Менторська програма для підлітків</span></a></li></ul></div></section>
+</div>
+<div class="view" id="kurs" hidden><nav class="back"><div class="in"><a class="txt" href="#golovna">← Консультація з Іваном</a></div></nav>
+<section class="band"><div class="in"><h1>До зустрічі поставте 4 галочки</h1><p class="lead">Без них не записую. Інакше замість вашого бізнесу будемо шукати паролі.</p>
+ <div class="two top"><fieldset class="chk"><legend>Що вже готово?</legend><label><input type="checkbox"><span>Підписка Claude оплачена</span></label><label><input type="checkbox"><span>Claude Code стоїть на компʼютері</span></label><label><input type="checkbox"><span>Браузер підключений</span></label><label><input type="checkbox"><span>ШІ вже виконав одну вашу задачу</span></label><p id="chk" role="status">Готово 0 з 4. Решту зробите за курсом.</p><a class="btn" id="chkb" href="#kurs-forma">Взяти безкоштовний курс</a></fieldset>
+ <div><h3>Чогось бракує? Ось безкоштовний курс</h3><p class="note">6 уроків, проходите самі. Платите лише за підписку Claude.</p><ol class="les one"><li>Готуємо компʼютер</li><li>Ставимо Claude Code</li><li>Підключаємо браузер, щоб ШІ бачив те саме, що й ви</li><li>Вирішуємо, куди його пускати, а куди ні</li><li>Розповідаємо йому про ваш бізнес</li><li>Даємо першу задачу</li></ol></div></div><div class="two top" id="kurs-forma"><div><h2 class="sm">Надіслати вам курс?</h2><p class="lead">Залиште Telegram. Коли все готово, записуйтеся на консультацію.</p></div><form class="pf"><label>Що вже поставили, а що ні?<textarea rows="3" required placeholder="Наприклад: підписка є, далі не розібрався"></textarea></label><label>Ваш Telegram<input required></label><button class="btn">Взяти безкоштовний курс</button><p class="note ok" role="status"></p></form></div></div></section>
+</div>
+<div class="view" id="rozbir" hidden><nav class="back"><div class="in"><a class="txt" href="#golovna">← Консультація з Іваном</a></div></nav>
+<section class="band"><div class="in two flip"><img class="ph" src="/ai/media/razbor.jpg" alt="Іван вивчає матеріали біля книжкових полиць"><div><h1>Знайдемо, де бізнес втрачає гроші</h1><p class="lead">Піднімаємо все нутро: продажі, рекламу, сайт, людей. І дивимося, що там насправді.</p><ul class="k"><li>Обираєте, що змінити першим, і пробуєте одразу</li><li>Є програміст? Поговорю з ним його мовою</li></ul><p class="note">Розбір роблю тільки після консультації.</p><a class="btn" href="#zapys">Почати з консультації</a></div></div></section>
+<section class="band alt" id="case"><div class="in"><h2>Грудень. Магазин для саду. Реклама майже окупилася за 5 днів</h2>
+ <div class="two top"><div class="story"><p>Євген продає насіння, добрива й усе для городу. Узимку таке майже не купують.</p><p>Ми налаштували йому ШІ, потім розібрали бізнес. Він запустив рекламу.</p><p>За 5 днів купили 3 одиниці товару. Потім відкрив застосунок, а там 3 заявки.</p><p class="r">Це один магазин і лише перші 5 днів. Зате в мертвий сезон.</p></div>
+ <blockquote>«Я в шоці. Воно ще й продає, прикинь»<footer>Євген, власник магазину для саду. Відеоповідомлення 12 грудня, переклад з російської</footer></blockquote></div>
+</div></section>
+</div>
+<div class="view" id="video" hidden><nav class="back"><div class="in"><a class="txt" href="#golovna">← Консультація з Іваном</a></div></nav>
+<section class="band"><div class="in"><h1>Ролики про ваш товар. Без камери</h1><p class="lead">Надсилаєте товар. Ми придумуємо історію й робимо ролик. Без вашого «так» нічого не публікуємо.</p><div class="reels"><figure><video controls playsinline preload="none" poster="/ai/media/ad-bdzhola.jpg" src="/ai/media/ad-bdzhola.mp4"></video><p>Огірків немає. Винна бджола?</p></figure><figure><video controls playsinline preload="none" poster="/ai/media/ad-kavun.jpg" src="/ai/media/ad-kavun.mp4"></video><p>31 грудня. На столі кавун</p></figure><figure><video controls playsinline preload="none" poster="/ai/media/ad-tomat.jpg" src="/ai/media/ad-tomat.mp4"></video><p>Чому помідори дрібні й зелені</p></figure></div><p class="note">Ці три зробили для магазину Євгена.</p><a class="btn" href="#video-forma">Хочу ролик про свій товар</a></div></section>
+<section class="band alt"><div class="in two"><video class="ph" controls playsinline preload="none" poster="/ai/media/ad-kvity.jpg" src="/ai/media/ad-kvity.mp4"></video><div><h2>Хочете робити самі? Навчимо</h2><p class="lead">Берете свій товар і проходите все: від ідеї до публікації. Наприкінці маєте свій ролик.</p><a class="btn" href="#video-forma">Напишіть мені, коли старт</a></div></div></section>
+<section class="band" id="video-forma"><div class="in two"><div><h2>Який у вас товар?</h2><p class="lead">Прочитаю сам і відповім у Telegram.</p></div><form class="pf"><label>Що продаєте? Зробити за вас чи навчити?<textarea rows="3" required placeholder="Наприклад: свічки ручної роботи, хочу готовий ролик"></textarea></label><label>Ваш Telegram<input required></label><button class="btn">Надіслати Івану</button><p class="note ok" role="status"></p></form></div></section>
+</div>
+<div class="view" id="hakaton" hidden><nav class="back"><div class="in"><a class="txt" href="#golovna">← Консультація з Іваном</a></div></nav>
+<section class="band"><div class="in two"><div><h1>Новий продукт за 2 дні</h1><p class="lead">Приїжджаєте з ідеєю, до якої не доходили руки. Їдете з тим, що вже можна показати клієнту.</p><a class="btn" href="#hakaton-forma">Хочу в першу групу</a></div><div><video class="ph" controls muted playsinline preload="none" poster="/ai/media/hack.jpg" src="/ai/media/hack.mp4"></video><p class="note">На відео хакатон для підлітків, 14 листопада. 4 родини з 4 поставили 10 з 10. Для підприємців робимо вперше.</p></div></div></section>
+<section class="band alt" id="hakaton-forma"><div class="in two"><div><h2>Яка ідея чекає найдовше?</h2><p class="lead">Дати ще немає. Напишу вам першому.</p></div><form class="pf"><label>Ваша ідея<textarea rows="3" required placeholder="Наприклад: доставка обідів в офіси"></textarea></label><label>Ваш Telegram<input required></label><button class="btn">Хочу в першу групу</button><p class="note ok" role="status"></p></form></div></section>
+</div>
+</main><footer class="end"><span>Forge Future</span><span>Іван Первой · <a href="https://t.me/IvanPervoy" style="color:inherit">Telegram @IvanPervoy</a></span></footer>
+<script>{
+const $=i=>document.getElementById(i),set=f=>{document.body.classList.toggle('fm',f);$('m-fun').setAttribute('aria-pressed',f);$('m-site').setAttribute('aria-pressed',!f)};
+const keep=f=>{const s=[...document.querySelectorAll('main section')].find(e=>e.offsetParent&&e.getBoundingClientRect().bottom>90),y=s.getBoundingClientRect().top;set(f);scrollTo({top:scrollY+s.getBoundingClientRect().top-y,behavior:'instant'})};
+
+const K={"zapys": "consult", "kurs-forma": "kurs", "video-forma": "video", "hakaton-forma": "hakaton"};document.querySelectorAll('.pf').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const s=f.closest('[id$="-forma"],#zapys'),o=f.querySelector('.ok'),btn=f.querySelector('button'),t=f.querySelector('textarea').value,i=[...f.querySelectorAll('input:not([type=checkbox])')];btn.disabled=true;o.textContent='Надсилаю…';try{const r=await fetch('/api/ai-lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:K[s.id],text:t,telegram:i[0].value,name:i[1]?i[1].value:'',ready:!!f.querySelector('#ready')?.checked})});if(!r.ok)throw 0;f.reset();o.textContent='Дякую! Прочитаю сам і напишу вам у Telegram.'}catch{o.innerHTML='Не вдалося надіслати. Напишіть мені напряму: <a href="https://t.me/IvanPervoy" style="color:var(--a)">@IvanPervoy</a>'}btn.disabled=false});
+const boxes=[...document.querySelectorAll('.chk input')];
+boxes.forEach(b=>b.onchange=()=>{const n=boxes.filter(x=>x.checked).length,ok=n===4;$('chk').textContent=ok?'Усе є. Записуйтеся.':`Готово ${n} з 4. Решту зробите за курсом.`;$('chkb').textContent=ok?'Записатися на консультацію':'Взяти безкоштовний курс';$('chkb').href=ok?'#zapys':'#kurs-forma';$('ready').checked=ok});
+const views=[...document.querySelectorAll('.view')],go=()=>{const e=$(location.hash.slice(1))||$('golovna'),v=e.closest('.view')||$('golovna');views.forEach(x=>x.hidden=x!==v);document.querySelectorAll('video').forEach(x=>x.pause());if(e===v)scrollTo({top:0,behavior:'instant'});else e.scrollIntoView({behavior:'instant'})};
+addEventListener('hashchange',go);go();
+document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>o!==v&&o.pause())));
+}</script></body></html>

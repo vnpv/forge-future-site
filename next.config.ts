@@ -12,7 +12,11 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     // Тест «Кутова місія» команди «Щаслива» (хакатон БЦ 14.11) — коротке посилання для QR
-    return [{ source: "/kuty", destination: "/kutova-misiya.html" }];
+    return [
+      { source: "/kuty", destination: "/kutova-misiya.html" },
+      // Консультації з ШІ для підприємців (статична сторінка, збирається з materials/forge-future/site-drafts/ff-2-0/prod.py)
+      { source: "/ai", destination: "/ai/index.html" },
+    ];
   },
   async headers() {
     // Дашборд MIDGARD (app/midgard/route.ts) — не індексувати
