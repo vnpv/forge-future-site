@@ -51,11 +51,14 @@ header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-betwe
 .cap{position:absolute;z-index:1;left:clamp(20px,3vw,40px);bottom:clamp(20px,3vw,36px);font-size:14px;color:#d6d8db;line-height:1.4}.cap b{display:block;color:var(--ink);font-size:16px}
 
 /* факти */
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
-.facts div{padding:clamp(28px,3.4vw,48px) max(2.4vw,20px);border-right:1px solid var(--line)}
-.facts div:last-child{border-right:0}
-.facts b{display:block;white-space:nowrap;font-family:var(--hd);font-weight:500;font-size:clamp(24px,2.8vw,42px);line-height:1;letter-spacing:-.03em;margin-bottom:12px}
-.facts span{font-size:15px;color:var(--mut);line-height:1.45;display:block;max-width:16em}
+.give{padding-block:clamp(64px,8vw,120px)}
+.gv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.gv li{background:linear-gradient(180deg,#191c1f,#131518);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,2.4vw,32px);display:grid;gap:12px;align-content:start;min-height:clamp(200px,17vw,250px)}
+.gv .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#5ee0d01a;color:var(--a);margin-bottom:clamp(12px,2vw,28px)}
+.gv .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gv b{font-family:var(--hd);font-weight:500;font-size:clamp(19px,1.6vw,23px);line-height:1.2;letter-spacing:-.02em}
+.gv span{color:var(--mut);font-size:15.5px;line-height:1.5}
+.give .note{margin-top:clamp(20px,2.4vw,32px);font-size:16px}.give .note a{color:var(--a);font-weight:600}
 
 /* як проходить */
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 48px;margin-bottom:clamp(36px,4.4vw,64px)}
@@ -170,9 +173,7 @@ form .btn{justify-content:center}
  .hero .ph:after{background:linear-gradient(0deg,var(--bg) 0,#0d0e1000 45%)}
  .hero .tx{padding:0 max(5vw,20px) 56px;margin-top:-110px;position:relative;z-index:1;gap:22px}
  .cap{display:none}
- .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
- .facts b{font-size:clamp(20px,6vw,30px);white-space:normal}.facts div{padding:24px 16px 24px max(5vw,20px)}.facts div:nth-child(even){padding-left:16px}
- .facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .gv{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gv li{padding:18px 16px;min-height:0;border-radius:18px}.gv .ic{width:42px;height:42px;border-radius:13px;margin-bottom:6px}.gv .ic svg{width:20px;height:20px}.gv b{font-size:17px}.gv span{font-size:14px}
  .flow,.about,.two,.reels{grid-template-columns:minmax(0,1fr)}
  .flow>li{gap:20px}.vis{aspect-ratio:auto;min-height:220px}
  .pq{font-size:clamp(18px,5.1vw,26px)}.rs{padding:28px 20px;flex-basis:88%;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:22px;min-height:0;align-content:start}
@@ -202,20 +203,17 @@ form .btn{justify-content:center}
  <div class="ph"><img src="/ai/media/ivan-hero.jpg" alt="Іван Первой" fetchpriority="high"><p class="cap"><b>Іван Первой</b>15 років в IT. Продакт-менеджер, потім CEO</p></div>
 </section>
 
-<section class="facts" aria-label="Коротко">
- <div><b>1 зустріч</b><span>і одна ваша задача вже на ШІ</span></div>
- <div><b>0 ₴</b><span>якщо не допомогло</span></div>
- <div><b>5 годин</b><span>і в Алекса власний застосунок у Telegram</span></div>
- <div><b>2 год → 10 хв</b><span>стільки тепер займає задача в Олександра</span></div>
-</section>
 
-<section class="band" id="yak"><div class="in">
- <div class="head"><h2>Як проходить зустріч</h2><p class="lead">Ви, я і ваш компʼютер. Без теорії.</p></div>
- <ol class="flow">
-  <li><div class="vis" aria-hidden="true"><p class="ttl">Що ви робите самі</p><p class="ch">Відповіді клієнтам<i>щодня</i></p><p class="ch">Звіт за тиждень<i>п'ятниця</i></p><p class="ch">Тексти для постів<i>вечорами</i></p><p class="ch">Рахунки<i>щомісяця</i></p></div><div><h3>Розповідаєте про свій день</h3><p>Що робите самі, хоча давно набридло.</p></div></li>
-  <li><div class="vis" aria-hidden="true"><p class="ch on">Відповіді клієнтам<i>робить ШІ</i></p><p class="bub">Скільки коштує доставка до Львова?</p><p class="bub ai">Доставка Новою поштою 1–2 дні. Оформити замовлення?</p></div><div><h3>Одну задачу віддаємо ШІ</h3><p>Налаштовуємо на вашому компʼютері. Ви пробуєте, я поруч.</p></div></li>
-  <li><div class="vis" aria-hidden="true"><p class="ttl">Ваш план</p><p class="tick ok"><b></b>Відповіді клієнтам</p><p class="tick"><b></b>Звіт за тиждень</p><p class="tick"><b></b>Тексти для постів</p><p class="tick"><b></b>Рахунки</p></div><div><h3>Йдете з планом</h3><p>Що віддати ШІ далі. І як це зробити без мене.</p></div></li>
- </ol>
+
+<section class="band give" id="shcho"><div class="in">
+ <div class="head"><h2>Що можна віддати ШІ вже на першій зустрічі</h2><p class="lead">Беремо те, що забирає у вас найбільше часу.</p></div>
+ <ul class="gv">
+  <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></span><b>Відповіді клієнтам</b><span>У Direct і Telegram. Навіть коли ви спите.</span></li>
+  <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></span><b>Тексти й пости</b><span>Описи товарів, розсилки, пости. У вашому стилі.</span></li>
+  <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M9.5 9.5V20"/></svg></span><b>Звіти й таблиці</b><span>Цифри збираються самі. Без копіювання вручну.</span></li>
+  <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="13" height="13" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><b>Ролики про товар</b><span>Без камери і монтажера.</span></li>
+ </ul>
+ <p class="note">Не знаєте, що віддати першим? Розберемося на зустрічі.</p>
 </div></section>
 
 <section class="band alt" id="vidhuky"><div class="in">
@@ -230,6 +228,17 @@ form .btn{justify-content:center}
  </ul>
  <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
 </div></section>
+
+<section class="band" id="yak"><div class="in">
+ <div class="head"><h2>Як проходить зустріч</h2><p class="lead">Ви, я і ваш компʼютер. Без теорії.</p></div>
+ <ol class="flow">
+  <li><div class="vis" aria-hidden="true"><p class="ttl">Що ви робите самі</p><p class="ch">Відповіді клієнтам<i>щодня</i></p><p class="ch">Звіт за тиждень<i>п'ятниця</i></p><p class="ch">Тексти для постів<i>вечорами</i></p><p class="ch">Рахунки<i>щомісяця</i></p></div><div><h3>Розповідаєте про свій день</h3><p>Що робите самі, хоча давно набридло.</p></div></li>
+  <li><div class="vis" aria-hidden="true"><p class="ch on">Відповіді клієнтам<i>робить ШІ</i></p><p class="bub">Скільки коштує доставка до Львова?</p><p class="bub ai">Доставка Новою поштою 1–2 дні. Оформити замовлення?</p></div><div><h3>Одну задачу віддаємо ШІ</h3><p>Налаштовуємо на вашому компʼютері. Ви пробуєте, я поруч.</p></div></li>
+  <li><div class="vis" aria-hidden="true"><p class="ttl">Ваш план</p><p class="tick ok"><b></b>Відповіді клієнтам</p><p class="tick"><b></b>Звіт за тиждень</p><p class="tick"><b></b>Тексти для постів</p><p class="tick"><b></b>Рахунки</p></div><div><h3>Йдете з планом</h3><p>Що віддати ШІ далі. І як це зробити без мене.</p></div></li>
+ </ol>
+</div></section>
+
+
 
 <section class="band pay" id="price"><div class="in">
  <div class="head"><h2>Ціна відкрита. Платите за результат</h2><p class="lead">Суму називаєте ви. Ось як її порахувати.</p></div>
