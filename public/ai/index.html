@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Консультація з ШІ для підприємців — Іван Первой, Forge Future</title>
-<meta name="description" content="Одна зустріч: беремо задачу вашого бізнесу й навчаємо ШІ її робити. Програмувати не треба. Ціна відкрита: не допомогло — не платите.">
+<meta name="description" content="Одна зустріч: беремо задачу вашого бізнесу й навчаємо ШІ її робити. Програмувати не треба. Без передоплати: ціну називаєте ви після зустрічі.">
 <meta property="og:title" content="ШІ у вас уже є. А роботу досі робите ви">
-<meta property="og:description" content="Консультація з Іваном Первой: одну задачу бізнесу віддаємо ШІ. Не допомогло — не платите.">
+<meta property="og:description" content="Консультація з Іваном Первой: одну задачу бізнесу віддаємо ШІ. Ціну називаєте ви після зустрічі.">
 <meta property="og:image" content="https://forge-future.com/ai/media/ivan-hero.jpg">
 <meta property="og:url" content="https://forge-future.com/ai">
 <meta name="theme-color" content="#0d0e10">
@@ -119,9 +119,18 @@ header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-betwe
 .eq b{font-family:var(--hd);font-weight:500;font-size:clamp(20px,2vw,28px);line-height:1.15;letter-spacing:-.02em}
 .eq span{font-size:15px;opacity:.75}
 .eq i{font-style:normal;font-family:var(--hd);font-size:clamp(28px,3vw,44px);align-self:center}
-.pay .zero{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:baseline;border-top:1px solid #0d0e1033;padding-top:28px}
-.pay .zero b{font-family:var(--hd);font-weight:500;font-size:clamp(20px,2vw,28px);letter-spacing:-.02em}
-.pay .zero span{opacity:.75}
+.ph3{font-family:Onest,sans-serif;font-size:15px;font-weight:600;letter-spacing:0;opacity:.7;margin:0 0 16px}
+.get{list-style:none;margin:0 0 clamp(40px,5vw,64px);padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.get li{background:#0d0e100f;border:1px solid #0d0e1026;border-radius:18px;padding:clamp(18px,2vw,26px);display:grid;gap:8px;align-content:start}
+.get svg{width:30px;height:30px;padding:6px;border-radius:50%;background:var(--dk);stroke:var(--a);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
+.get b{font-family:var(--hd);font-weight:500;font-size:clamp(17px,1.4vw,20px);line-height:1.2;letter-spacing:-.02em}
+.get span{font-size:15px;opacity:.75;line-height:1.45}
+.pay .eq{margin-top:0}
+.why{border-top:1px solid #0d0e1033;padding-top:24px;opacity:.75;font-size:16px}
+.pn{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;color:var(--mut);max-width:30em;line-height:1.45}
+.pn svg{flex:none;width:20px;height:20px;margin-top:1px;fill:none;stroke:var(--a);stroke-width:1.8;stroke-linejoin:round}
+.pn b{color:var(--ink);font-weight:600}
+.end .pn{justify-content:center;text-align:left}
 
 /* хто проводить */
 .about{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(40px,6vw,104px);align-items:center}
@@ -180,6 +189,7 @@ form .btn{justify-content:center}
  .rs .who{width:auto}.vn{width:184px;height:184px}.mono{width:132px;height:132px;font-size:48px}.fq{margin:0 auto}
  .nav button{display:none}.nav span{display:none}.dots{display:flex}
  .about .pic{aspect-ratio:4/4.4}
+ .get{grid-template-columns:minmax(0,1fr)}.get li{grid-template-columns:auto minmax(0,1fr);column-gap:14px}.get li svg{grid-row:span 2;margin:0}
  .eq{grid-template-columns:minmax(0,1fr)}.eq i{justify-self:center;line-height:1}
  .more a{grid-template-columns:minmax(0,1fr) auto}.more span{grid-row:2;grid-column:1}
  .reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,20px));padding-inline:max(5vw,20px)}.reels figure{flex:0 0 70%;scroll-snap-align:start}
@@ -198,7 +208,7 @@ form .btn{justify-content:center}
   <h1>ШІ у вас уже&nbsp;є.<br>А&nbsp;роботу досі робите&nbsp;ви</h1>
   <p class="lead">Одна зустріч. Беремо задачу вашого бізнесу й навчаємо ШІ її робити. Програмувати не треба.</p>
   <div class="cta"><a class="btn" href="https://t.me/IvanPervoy" target="_blank" rel="noopener">Записатися на консультацію<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="tl" href="#yak">Як проходить зустріч</a></div>
-  <p class="risk">Ціна відкрита. <b>Не допомогло? Не платите.</b></p>
+  <p class="pn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5V4.5a1.5 1.5 0 0 1 1.5-1.5h8L21 11.5a1.5 1.5 0 0 1 0 2.1l-7.4 7.4a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8" cy="8" r="1.4"/></svg><span><b>Без передоплати.</b> Ціну назвете ви після зустрічі: за тим, скільки вона вам дала.</span></p>
  </div>
  <div class="ph"><img src="/ai/media/ivan-hero.jpg" alt="Іван Первой" fetchpriority="high"><p class="cap"><b>Іван Первой</b>15 років в IT. Продакт-менеджер, потім CEO</p></div>
 </section>
@@ -241,13 +251,21 @@ form .btn{justify-content:center}
 
 
 <section class="band pay" id="price"><div class="in">
- <div class="head"><h2>Ціна відкрита. Платите за результат</h2><p class="lead">Суму називаєте ви. Ось як її порахувати.</p></div>
+ <div class="head"><h2>Ціну називаєте ви</h2><p class="lead">Після зустрічі, коли вже бачите результат. Без передоплати.</p></div>
+ <h3 class="ph3">Що ви отримаєте</h3>
+ <ul class="get">
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>ШІ, налаштований під вашу задачу</b><span>На вашому компʼютері. Працює вже після зустрічі.</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Запис зустрічі</b><span>Щоб повторити кожен крок без мене.</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Підсумок у Telegram</b><span>Що зробили, що налаштували, що далі.</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>План</b><span>Що віддати ШІ наступним і в якому порядку.</span></li>
+ </ul>
+ <h3 class="ph3">Як порахувати суму</h3>
  <div class="eq" role="img" aria-label="Години на тиждень, які забрав ШІ, помножити на ціну вашої години, дорівнює вашій сумі">
   <div><b>Години на тиждень</b><span>які тепер працює ШІ замість вас</span></div><i>×</i>
   <div><b>Ціна вашої години</b><span>скільки ви коштуєте як власник</span></div><i>=</i>
   <div class="r"><b>Ваша сума</b><span>ваш перший тиждень без цієї роботи</span></div>
  </div>
- <div class="zero"><b>Не допомогло? Не платите.</b><span>Це єдиний випадок, коли зустріч безкоштовна. Чому так: хочу, щоб ціну ставив результат, а не я.</span></div>
+ <p class="why">Чому так: хочу, щоб ціну ставив результат, а не я.</p>
 </div></section>
 
 <section class="band"><div class="in about">
@@ -256,7 +274,7 @@ form .btn{justify-content:center}
   <h2>Хто проводить</h2>
   <p>Іван Первой. 15 років в IT: був продакт-менеджером, потім CEO. Тепер щодня віддаю роботу ШІ, від звітів до цього сайту.</p>
   <p>На зустрічі показую те, що роблю сам. Робити за вас не буду: навчу, і далі ви самі.</p>
-  <ul><li>Формат<span>1 на 1, на вашому компʼютері</span></li><li>Що потрібно від вас<span>компʼютер і одна задача, яка набридла</span></li><li>Після зустрічі<span>план, що віддати ШІ далі</span></li></ul>
+  <ul><li>Формат<span>1 на 1, на вашому компʼютері</span></li><li>Що потрібно від вас<span>компʼютер і одна задача, яка набридла</span></li><li>Після зустрічі<span>запис, підсумок і план</span></li></ul>
  </div>
 </div></section>
 
@@ -264,6 +282,7 @@ form .btn{justify-content:center}
  <h2>Яку роботу віддасте ШІ першою?</h2>
  <p class="lead">Напишіть одним реченням у Telegram. Відповім сам і домовимося про час.</p>
  <a class="btn" href="https://t.me/IvanPervoy" target="_blank" rel="noopener">Записатися на консультацію<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+ <p class="pn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5V4.5a1.5 1.5 0 0 1 1.5-1.5h8L21 11.5a1.5 1.5 0 0 1 0 2.1l-7.4 7.4a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8" cy="8" r="1.4"/></svg><span><b>Без передоплати.</b> Ціну назвете ви після зустрічі: за тим, скільки вона вам дала.</span></p>
  <p class="ex">Наприклад: <b>«Хочу, щоб ШІ відповідав клієнтам у Direct»</b> · @IvanPervoy</p>
 </div></section>
 
