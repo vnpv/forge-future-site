@@ -179,13 +179,29 @@ header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-betwe
 .end .pn{justify-content:center;text-align:left}
 
 /* хто проводить */
-.about{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(40px,6vw,104px);align-items:center}
-.about .pic{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;background:#2a211c}
-.about .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
-.about .tx{display:grid;gap:24px}
-.about .tx p{color:#c9ccd0;font-size:clamp(17px,1.4vw,19px)}
-.about ul{list-style:none;margin:8px 0 0;padding:0;display:grid}
-.about li{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding:16px 0;font-size:16px}.about li span{color:var(--mut);text-align:right}
+.au{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(36px,5vw,88px);align-items:start}
+.au-pic{position:sticky;top:96px;border-radius:30px;overflow:hidden;aspect-ratio:4/5;background:#1d1f22;box-shadow:0 30px 80px #0006}
+.au-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.au-pic:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0d0e10f2 0,#0d0e1000 42%)}
+.au-cap{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:clamp(20px,2.4vw,32px);display:grid;gap:4px}
+.au-cap b{font-family:var(--hd);font-weight:500;font-size:clamp(22px,2vw,28px);letter-spacing:-.03em}.au-cap span{font-size:14px;color:#c9ccd0}
+.au-tx{display:grid;gap:22px}
+.au-k{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--a);font-weight:600;margin:0}
+.au h2{font-size:clamp(28px,3.2vw,46px);line-height:1.08;letter-spacing:-.035em}
+.au-lead{font-size:clamp(16px,1.3vw,18px);color:#b9bdc2;line-height:1.6;margin:0;max-width:34em}
+.au-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:6px 0 0;border-radius:20px;overflow:hidden;background:#ffffff14;border:1px solid #ffffff14}
+.au-f div{background:#131518;padding:clamp(16px,1.8vw,24px)}
+.au-f dt{font-family:var(--hd);font-weight:500;font-size:clamp(30px,3vw,44px);line-height:1;letter-spacing:-.04em;color:var(--a)}
+.au-f dd{margin:8px 0 0;font-size:13px;color:#a9aeb4;line-height:1.4}
+.au-x{list-style:none;margin:0;padding:0;border-top:1px solid #ffffff14}
+.au-x li{display:grid;grid-template-columns:10.5rem minmax(0,1fr);gap:16px;padding:15px 0;border-bottom:1px solid #ffffff14}
+.au-x b{font-size:15px;font-weight:600}.au-x span{font-size:14.5px;color:#a9aeb4;line-height:1.55}
+.au-co{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;align-items:center}
+.au-co span{font-family:var(--hd);font-weight:500;font-size:15px;letter-spacing:-.01em;color:#ffffff59}
+.au-l{display:flex;flex-wrap:wrap;gap:8px}
+.au-l a{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:30px;font-size:13.5px;font-weight:500;color:var(--ink);text-decoration:none;background:#ffffff0a;border:1px solid #ffffff1f;transition:color .2s,border-color .2s}
+.au-l svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){.au-l a:hover{color:var(--a);border-color:var(--a)}}
 
 /* фінал */
 .end{text-align:center;display:grid;justify-items:center;gap:28px}
@@ -229,18 +245,17 @@ form .btn{justify-content:center}
  .hero .tx{padding:0 max(5vw,20px) 56px;margin-top:-110px;position:relative;z-index:1;gap:22px}
  .cap{display:none}
  .cs{grid-template-columns:minmax(0,1fr)}.c,.c.big{grid-column:auto;padding:24px 20px;border-radius:22px}.c .row{gap:14px}
- .flow,.about,.two,.reels{grid-template-columns:minmax(0,1fr)}
+ .flow,.au,.two,.reels{grid-template-columns:minmax(0,1fr)}
+ .au-pic{position:relative;top:0;aspect-ratio:4/4.6}.au-f dd{font-size:12px}.au-x li{grid-template-columns:minmax(0,1fr);gap:4px}
  .flow{gap:34px}.vis{aspect-ratio:auto;min-height:0}.cx{grid-template-columns:minmax(0,1fr)}.cx-out{border-left:0;border-top:1px solid #ffffff12}
  .rv{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,20px));padding-inline:max(5vw,20px);scroll-padding-inline:max(5vw,20px);scrollbar-width:none;overscroll-behavior-x:contain}.rv::-webkit-scrollbar{display:none}
  .rs{flex:0 0 84%;scroll-snap-align:start;padding:34px 22px 26px}
  .vn{width:min(64vw,250px)}
  .nav button{display:none}.nav span{display:none}.dots{display:flex}
- .about .pic{aspect-ratio:4/4.4}
  .get,.get.g3{grid-template-columns:minmax(0,1fr)}.get li{grid-template-columns:auto minmax(0,1fr);column-gap:14px}.get li svg{grid-row:span 2;margin:0}
  .eq{grid-template-columns:minmax(0,1fr)}.eq i{justify-self:center;line-height:1}
  .more a{grid-template-columns:minmax(0,1fr) auto}.more span{grid-row:2;grid-column:1}
  .reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,20px));padding-inline:max(5vw,20px)}.reels figure{flex:0 0 70%;scroll-snap-align:start}
- .about li{flex-direction:column;gap:2px}.about li span{text-align:left}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
@@ -284,7 +299,7 @@ form .btn{justify-content:center}
  <ul class="rv" aria-label="Відгуки">
   <li class="rs"><button class="vn" type="button" aria-label="Увімкнути звук: відгук Олександра"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle class="pr" cx="50" cy="50" r="49" pathLength="100"/></svg><video muted loop playsinline preload="none" poster="/ai/media/oleksandr-vidguk.jpg" src="/ai/media/oleksandr-vidguk.mp4"></video><span class="tag"><svg class="i1" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="i2" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg><span class="dur">0:53</span></span></button>
    <p class="pq">Звіти <em>в моменті</em></p><p class="fq">«Раніше мені треба було випрошувати звіти в персоналу. Зараз я просто пишу: проаналізуй за день, за тиждень, за місяць. Бачу прогалини і швидко їх виправляю»</p>
-   <div class="by"><b>Олександр</b><span>Власник медичного центру TendoMed, Біла Церква</span><span class="lk"><a href="https://doc.ua/ua/klinika/belaya-cerkva/tendo-med-tendo-med-medicinskij-centr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>TendoMed</a></span></div></li>
+   <div class="by"><b>Олександр</b><span>Власник медичного центру TendoMed, Біла Церква</span><span class="lk"><a href="https://www.instagram.com/tendomed/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>Instagram Tendo</a></span></div></li>
   <li class="rs"><button class="vn" type="button" aria-label="Увімкнути звук: відгук Євгена"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle class="pr" cx="50" cy="50" r="49" pathLength="100"/></svg><video muted loop playsinline preload="none" poster="/ai/media/evgen-vidguk.jpg" src="/ai/media/evgen-vidguk.mp4"></video><span class="tag"><svg class="i1" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="i2" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg><span class="dur">1:00</span></span></button>
    <p class="pq">«Життя <em>кардинально</em> змінилось»</p><p class="fq">«Два тижні тому я оплатив Claude. Написав кілька своїх програм для синхронізації робочих процесів, зробив сайт-односторінку. Сьогодні розумію: без цього просто неможливо»</p>
    <div class="by"><b>Євген</b><span>Власник Optomania, товари для саду оптом</span><span class="lk"><a href="https://optomania.com.ua/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>optomania.com.ua</a></span></div></li>
@@ -349,13 +364,21 @@ form .btn{justify-content:center}
  </div>
 </div></section>
 
-<section class="band"><div class="in about">
- <div class="pic"><img src="/ai/media/ivan-about.jpg" alt="Іван Первой" loading="lazy"></div>
- <div class="tx">
-  <h2>Хто проводить</h2>
-  <p>Іван Первой. 15 років в IT: був продакт-менеджером, потім CEO. Тепер щодня віддаю роботу ШІ, від звітів до цього сайту.</p>
-  <p>На зустрічі показую те, що роблю сам. Робити за вас не буду: навчу, і далі ви самі.</p>
-  <ul><li>Формат<span>1 на 1, на вашому компʼютері</span></li><li>Що потрібно від вас<span>компʼютер і одна задача, яка набридла</span></li><li>Після зустрічі<span>PDF-звіт, аудіопереказ і план</span></li></ul>
+<section class="band" id="hto"><div class="in au">
+ <div class="au-pic"><img src="/ai/media/ivan-open.jpg" alt="Іван Первой" loading="lazy"><div class="au-cap"><b>Іван Первой</b><span>Підприємець, продуктовий лідер, засновник Forge Future</span></div></div>
+ <div class="au-tx">
+  <p class="au-k">Хто проводить</p>
+  <h2>15 років будую продукти і бізнеси. Тепер щодня віддаю роботу ШІ</h2>
+  <p class="au-lead">На зустрічі показую те, що працює в моїх власних проєктах: від AI-агентів для аналітики до цього сайту. Не теорія, а моя щоденна робота.</p>
+  <dl class="au-f"><div><dt>15+</dt><dd>років в IT і продукті, 6 з них CPO і CEO</dd></div><div><dt>2</dt><dd>власні бізнеси, один проданий</dd></div><div><dt>5</dt><dd>стартапів, де я ангел-інвестор</dd></div></dl>
+  <ul class="au-x">
+   <li><b>Підприємець</b><span>Заснував і продав мережу барбершопів. Співзасновник ігрового стартапу Dreamtify. Продав частку в мережі клінік Tendo.</span></li>
+   <li><b>Продукт</b><span>З 2011 року: Playtika, Provectus, ZibraAI, Stepico. Chief Product Officer GG.BET, 24 прямих підлеглих.</span></li>
+   <li><b>CEO</b><span>Компанія в affiliate-маркетингу, 2024-2026, команда 10+.</span></li>
+   <li><b>Штучний інтелект</b><span>Щодня: AI-агенти для аналітики, контент-пайплайни, AI-аналіз якості занять.</span></li>
+  </ul>
+  <p class="au-co"><span>Playtika</span><span>GG.BET</span><span>Provectus</span><span>ZibraAI</span><span>Stepico</span><span>Dreamtify</span></p>
+  <div class="au-l"><a href="https://www.linkedin.com/in/ivan-pervoy/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V16M8 7.5v.01M11.5 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M11.5 10.5V16"/></svg>LinkedIn</a><a href="https://www.instagram.com/ivanpervoy/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>@ivanpervoy</a><a href="https://pervoy.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>pervoy.com</a><a href="https://forge-future.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Forge Future</a><a href="https://www.instagram.com/shop_barbershop_bc/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>SHOP Barbershop</a><a href="https://www.instagram.com/tendomed/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>Tendo</a></div>
  </div>
 </div></section>
 
