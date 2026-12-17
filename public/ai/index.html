@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Консультація з ШІ для підприємців — Іван Первой, Forge Future</title>
+<title>Консультація з ШІ для підприємців. Іван Первой, Forge Future</title>
 <meta name="description" content="Одна зустріч: беремо задачу вашого бізнесу й навчаємо ШІ її робити. Програмувати не треба. Без передоплати: ціну називаєте ви після зустрічі.">
 <meta property="og:title" content="ШІ у вас уже є. А роботу досі робите ви">
 <meta property="og:description" content="Консультація з Іваном Первой: одну задачу бізнесу віддаємо ШІ. Ціну називаєте ви після зустрічі.">
@@ -87,28 +87,30 @@ header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-betwe
 .nav button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
 .nav button:disabled{opacity:.3;cursor:default}
 @media(hover:hover){.nav button:not(:disabled):hover{border-color:var(--a);color:var(--a)}}
-.rv{list-style:none;margin:0 calc(-1*max(5vw,20px));padding:0 max(5vw,20px);display:flex;gap:clamp(14px,2vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,20px);scrollbar-width:none;overscroll-behavior-x:contain}
-.rv::-webkit-scrollbar{display:none}
-.rs{flex:0 0 min(980px,84%);scroll-snap-align:start;background:var(--s2);border:1px solid var(--line);border-radius:26px;padding:clamp(26px,3.6vw,56px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:clamp(360px,30vw,440px)}
-.rs .who{display:grid;justify-items:center;text-align:center;gap:16px;width:224px}
-.mono{width:176px;height:176px;border-radius:50%;display:grid;place-items:center;font-family:var(--hd);font-size:64px;font-weight:500;color:var(--a);background:radial-gradient(circle at 50% 30%,#1f3533,#131517);box-shadow:inset 0 0 0 2px #5ee0d055}
-.id{display:grid;gap:4px}.id b{font-size:18px;font-weight:600}.id span{color:var(--mut);font-size:15px}
-.lk{display:flex;gap:10px;justify-content:center;margin-top:10px}.lk a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:#ffffff0f;border:1px solid #ffffff26;transition:color .2s,border-color .2s,background .2s}.lk svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){.lk a:hover{color:var(--a);border-color:var(--a);background:#5ee0d014}}
-.rs .tx{display:grid;gap:18px;align-content:center}
-.pq{font-family:var(--hd);font-weight:500;font-size:clamp(26px,3vw,44px);line-height:1.08;letter-spacing:-.03em}
-.pq em{font-style:normal;color:var(--a)}
-.fq{font-size:clamp(16px,1.3vw,18px);color:#b9bdc2;max-width:32em}
+#vidhuky .head{margin-bottom:clamp(40px,5vw,72px)}#vidhuky .head .lead{margin-top:14px}
+#vidhuky .nav{display:none}
+.rv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,28px)}
+.rs{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(34px,3.2vw,48px) clamp(22px,2.2vw,34px) clamp(26px,2.4vw,34px);border-radius:30px;background:radial-gradient(120% 70% at 50% 0,#5ee0d012,#5ee0d000 60%),linear-gradient(180deg,#1a1d21,#131518);border:1px solid #ffffff14;box-shadow:inset 0 1px 0 #ffffff0d}
+.vn{position:relative;width:clamp(210px,19vw,272px);aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent;margin-bottom:34px}
+.vn:before{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(closest-side,#5ee0d02e,#5ee0d000);z-index:0;transition:opacity .4s;opacity:.7}
+.vn video{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);border-radius:50%;object-fit:cover;background:#0b0c0e;filter:brightness(1.12) contrast(1.04) saturate(1.05);z-index:1}
+.vn .ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);z-index:2;pointer-events:none}
+.ring circle{fill:none;stroke:#5ee0d040;stroke-width:1.2}.ring .pr{stroke:var(--a);stroke-width:2.2;stroke-dasharray:100;stroke-dashoffset:100;stroke-linecap:round;transition:stroke-dashoffset .3s linear;opacity:0}.vn.snd .pr{opacity:1}
+.vn .tag{position:absolute;z-index:3;left:50%;bottom:-15px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:7px;padding:7px 13px 7px 11px;border-radius:30px;background:#0d0e10e6;border:1px solid #5ee0d055;color:var(--ink);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .2s,color .2s}
+.tag svg{width:15px;height:15px;fill:none;stroke:var(--a);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tag .i2{display:none}.vn.snd .tag .i1{display:none}.vn.snd .tag .i2{display:block}
+@media(hover:hover){.vn:hover:before{opacity:1}.vn:hover .tag{border-color:var(--a);color:var(--a)}}
+.rs .pq{font-family:var(--hd);font-weight:500;font-size:clamp(19px,1.55vw,23px);line-height:1.2;letter-spacing:-.025em;margin:0 0 12px}
+.rs .pq em{font-style:normal;color:var(--a)}
+.rs .fq{font-size:14.5px;line-height:1.55;color:#a9aeb4;margin:0 0 24px;max-width:30em}
+.by{margin-top:auto;width:100%;padding-top:20px;border-top:1px solid #ffffff12;display:grid;gap:3px;justify-items:center}
+.by b{font-size:15px;font-weight:600}.by span{font-size:13px;color:var(--mut);line-height:1.4}
+.lk{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.lk a{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:30px;font-size:12.5px;font-weight:500;color:var(--ink);text-decoration:none;background:#ffffff0a;border:1px solid #ffffff1f;transition:color .2s,border-color .2s}
+.lk svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){.lk a:hover{color:var(--a);border-color:var(--a)}}
 .dots{display:none;justify-content:center;gap:8px;margin-top:22px}
 .dots i{width:8px;height:8px;border-radius:8px;background:#ffffff33;transition:width .25s,background .25s}.dots i.on{width:24px;background:var(--a)}
-.vn{position:relative;width:224px;height:224px;flex:none;border:0;padding:0;background:none;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent}
-.vn video{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);border-radius:50%;object-fit:cover;background:#000;filter:brightness(1.15) contrast(1.05);z-index:0}
-.vn .ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);z-index:1}
-.ring circle{fill:none;stroke:#ffffff1f;stroke-width:2.4}.ring .pr{stroke:var(--a);stroke-dasharray:100;stroke-dashoffset:100;stroke-linecap:round;transition:stroke-dashoffset .3s linear}.vn:not(.vgo) .pr{stroke-dashoffset:0}
-.vn .pl{position:absolute;z-index:2;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--a);display:grid;place-items:center;box-shadow:0 8px 28px #0009;transition:transform .2s}
-.pl svg{width:26px;height:26px;fill:var(--dk);margin-left:3px}
-@media(hover:hover){.vn:hover .pl{transform:scale(1.08)}}
-.vn .dur{position:absolute;z-index:2;bottom:18px;left:50%;transform:translateX(-50%);background:#000000b3;color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:20px;font-variant-numeric:tabular-nums}
-.vn.on .pl,.vn.on .dur{display:none}
 
 /* ціна */
 .pay{background:var(--a);color:var(--dk)}
@@ -185,8 +187,9 @@ form .btn{justify-content:center}
  .gv{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gv li{padding:18px 16px;min-height:0;border-radius:18px}.gv .ic{width:42px;height:42px;border-radius:13px;margin-bottom:6px}.gv .ic svg{width:20px;height:20px}.gv b{font-size:17px}.gv span{font-size:14px}
  .flow,.about,.two,.reels{grid-template-columns:minmax(0,1fr)}
  .flow>li{gap:20px}.vis{aspect-ratio:auto;min-height:220px}
- .pq{font-size:clamp(18px,5.1vw,26px)}.rs{padding:28px 20px;flex-basis:88%;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:22px;min-height:0;align-content:start}
- .rs .who{width:auto}.vn{width:184px;height:184px}.mono{width:132px;height:132px;font-size:48px}.fq{margin:0 auto}
+ .rv{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,20px));padding-inline:max(5vw,20px);scroll-padding-inline:max(5vw,20px);scrollbar-width:none;overscroll-behavior-x:contain}.rv::-webkit-scrollbar{display:none}
+ .rs{flex:0 0 84%;scroll-snap-align:start;padding:34px 22px 26px}
+ .vn{width:min(64vw,250px)}
  .nav button{display:none}.nav span{display:none}.dots{display:flex}
  .about .pic{aspect-ratio:4/4.4}
  .get{grid-template-columns:minmax(0,1fr)}.get li{grid-template-columns:auto minmax(0,1fr);column-gap:14px}.get li svg{grid-row:span 2;margin:0}
@@ -227,14 +230,17 @@ form .btn{justify-content:center}
 </div></section>
 
 <section class="band alt" id="vidhuky"><div class="in">
- <div class="head"><h2>Що кажуть підприємці</h2><div class="nav"><button type="button" class="pv" aria-label="Попередній відгук"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span class="cnt">1 / 3</span><button type="button" class="nx" aria-label="Наступний відгук"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+ <div class="head"><div><h2>Що кажуть підприємці</h2><p class="lead">Живі кружечки з Telegram. Без сценарію і монтажу.</p></div><div class="nav"><button type="button" class="pv" aria-label="Попередній відгук"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span class="cnt">1 / 3</span><button type="button" class="nx" aria-label="Наступний відгук"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
  <ul class="rv" aria-label="Відгуки">
-  <li class="rs"><div class="who"><button class="vn" type="button" aria-label="Відтворити відеовідгук Алекса Берса"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/><circle class="pr" cx="50" cy="50" r="48" pathLength="100"/></svg><video playsinline preload="none" poster="/ai/media/alex-vidguk.jpg" src="/ai/media/alex-vidguk.mp4"></video><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="dur">1:00</span></button><div class="id"><b>Алекс Берс</b><span>Власник Berserk Club</span><span class="lk"><a href="https://www.instagram.com/berserk.club.ua/" target="_blank" rel="noopener" aria-label="Instagram Berserk Club" title="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a><a href="https://store.berserkclub.com.ua/" target="_blank" rel="noopener" aria-label="Сайт Berserk Club" title="Сайт"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></a></span></div></div>
-   <div class="tx"><p class="pq">«Я став <em>напівпрограмістом</em>»</p><p class="fq">«Раніше користувався ШІ лише в чатах. Попрацював з Ванею кілька днів у Claude Code. За 5 годин створив застосунок у Telegram»</p></div></li>
-  <li class="rs"><div class="who"><button class="vn" type="button" aria-label="Відтворити відеовідгук: Олександр"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/><circle class="pr" cx="50" cy="50" r="48" pathLength="100"/></svg><video playsinline preload="none" poster="/ai/media/oleksandr-vidguk.jpg" src="/ai/media/oleksandr-vidguk.mp4"></video><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="dur">0:53</span></button><div class="id"><b>Олександр</b><span>Власник медичного центру, Біла Церква</span></div></div>
-   <div class="tx"><p class="pq">Звіти — <em>в моменті</em></p><p class="fq">«Раніше мені треба було випрошувати звіти в персоналу. Зараз я просто пишу: проаналізуй за день, за тиждень, за місяць. Бачу прогалини і швидко їх виправляю»</p></div></li>
-  <li class="rs"><div class="who"><button class="vn" type="button" aria-label="Відтворити відеовідгук: Євген"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/><circle class="pr" cx="50" cy="50" r="48" pathLength="100"/></svg><video playsinline preload="none" poster="/ai/media/evgen-vidguk.jpg" src="/ai/media/evgen-vidguk.mp4"></video><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="dur">1:00</span></button><div class="id"><b>Євген</b><span>Власник магазину для саду</span></div></div>
-   <div class="tx"><p class="pq">«Життя <em>кардинально</em> змінилось»</p><p class="fq">«Два тижні тому я оплатив Claude, і життя кардинально змінилось. Написав кілька своїх програм для синхронізації робочих процесів, зробив сайт-односторінку. Сьогодні розумію: без цього просто неможливо»</p></div></li>
+  <li class="rs"><button class="vn" type="button" aria-label="Увімкнути звук: відгук Олександра"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle class="pr" cx="50" cy="50" r="49" pathLength="100"/></svg><video muted loop playsinline preload="none" poster="/ai/media/oleksandr-vidguk.jpg" src="/ai/media/oleksandr-vidguk.mp4"></video><span class="tag"><svg class="i1" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="i2" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg><span class="dur">0:53</span></span></button>
+   <p class="pq">Звіти <em>в моменті</em></p><p class="fq">«Раніше мені треба було випрошувати звіти в персоналу. Зараз я просто пишу: проаналізуй за день, за тиждень, за місяць. Бачу прогалини і швидко їх виправляю»</p>
+   <div class="by"><b>Олександр</b><span>Власник медичного центру TendoMed, Біла Церква</span><span class="lk"><a href="https://doc.ua/ua/klinika/belaya-cerkva/tendo-med-tendo-med-medicinskij-centr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>TendoMed</a></span></div></li>
+  <li class="rs"><button class="vn" type="button" aria-label="Увімкнути звук: відгук Євгена"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle class="pr" cx="50" cy="50" r="49" pathLength="100"/></svg><video muted loop playsinline preload="none" poster="/ai/media/evgen-vidguk.jpg" src="/ai/media/evgen-vidguk.mp4"></video><span class="tag"><svg class="i1" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="i2" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg><span class="dur">1:00</span></span></button>
+   <p class="pq">«Життя <em>кардинально</em> змінилось»</p><p class="fq">«Два тижні тому я оплатив Claude. Написав кілька своїх програм для синхронізації робочих процесів, зробив сайт-односторінку. Сьогодні розумію: без цього просто неможливо»</p>
+   <div class="by"><b>Євген</b><span>Власник Optomania, товари для саду оптом</span><span class="lk"><a href="https://optomania.com.ua/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>optomania.com.ua</a></span></div></li>
+  <li class="rs"><button class="vn" type="button" aria-label="Увімкнути звук: відгук Алекса Берса"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle class="pr" cx="50" cy="50" r="49" pathLength="100"/></svg><video muted loop playsinline preload="none" poster="/ai/media/alex-vidguk.jpg" src="/ai/media/alex-vidguk.mp4"></video><span class="tag"><svg class="i1" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="i2" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg><span class="dur">1:00</span></span></button>
+   <p class="pq">«Я став <em>напівпрограмістом</em>»</p><p class="fq">«Раніше користувався ШІ лише в чатах. Попрацював з Ванею кілька днів у Claude Code. За 5 годин створив застосунок у Telegram»</p>
+   <div class="by"><b>Алекс Берс</b><span>Власник Berserk Club</span><span class="lk"><a href="https://store.berserkclub.com.ua/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>berserkclub.com.ua</a><a href="https://www.instagram.com/berserk.club.ua/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>Instagram</a></span></div></li>
  </ul>
  <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
 </div></section>
@@ -322,13 +328,20 @@ const K={"video-forma":"video","hakaton-forma":"hakaton"};
 document.querySelectorAll('.pf').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const s=f.closest('[id$="-forma"]'),o=f.querySelector('.ok'),btn=f.querySelector('button'),t=f.querySelector('textarea').value,i=f.querySelector('input');btn.disabled=true;o.textContent='Надсилаю…';try{const r=await fetch('/api/ai-lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:K[s.id],text:t,telegram:i.value})});if(!r.ok)throw 0;f.reset();o.textContent='Дякую! Прочитаю сам і напишу вам у Telegram.'}catch{o.innerHTML='Не вдалося надіслати. Напишіть мені напряму: <a href="https://t.me/IvanPervoy">@IvanPervoy</a>'}btn.disabled=false});
 document.querySelectorAll('#vidhuky').forEach(s=>{const r=s.querySelector('.rv'),sl=[...r.children],c=s.querySelector('.cnt'),d=[...s.querySelectorAll('.dots i')],pv=s.querySelector('.pv'),nx=s.querySelector('.nx');let k=0;
 const cur=()=>{const x=r.scrollLeft;let b=0,m=1e9;sl.forEach((e,n)=>{const dd=Math.abs(e.offsetLeft-r.offsetLeft-x-(sl[0].offsetLeft-r.offsetLeft));if(dd<m){m=dd;b=n}});return r.scrollLeft+r.clientWidth>=r.scrollWidth-4?sl.length-1:b};
-const upd=()=>{k=cur();c.textContent=(k+1)+' / '+sl.length;d.forEach((e,n)=>e.classList.toggle('on',n===k));pv.disabled=k===0;nx.disabled=k===sl.length-1;const v=sl[0].querySelector('video');if(k!==0&&v&&!v.paused)v.pause()};
+const upd=()=>{k=cur();c.textContent=(k+1)+' / '+sl.length;d.forEach((e,n)=>e.classList.toggle('on',n===k));pv.disabled=k===0;nx.disabled=k===sl.length-1;sl.forEach((e,n)=>{const b=e.querySelector('.vn.snd');if(b&&n!==k&&window.__rvStop)__rvStop()})};
 const to=n=>r.scrollTo({left:sl[n].offsetLeft-sl[0].offsetLeft,behavior:'smooth'});
 pv.onclick=()=>to(Math.max(0,k-1));nx.onclick=()=>to(Math.min(sl.length-1,k+1));
-let t;r.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(upd,60)},{passive:true});upd()});
+let t;const later=()=>{clearTimeout(t);t=setTimeout(upd,60)};r.addEventListener('scroll',later,{passive:true});addEventListener('resize',later);upd()});
 const views=[...document.querySelectorAll('.view')],go=()=>{const e=$(location.hash.slice(1))||$('golovna'),v=e.closest('.view')||$('golovna');views.forEach(x=>x.hidden=x!==v);document.querySelectorAll('video').forEach(x=>x.pause());if(e===v)scrollTo({top:0,behavior:'instant'});else e.scrollIntoView({behavior:'instant'})};
 addEventListener('hashchange',go);go();
-document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>o!==v&&o.pause())));
-document.querySelectorAll('.vn').forEach(b=>{const v=b.querySelector('video'),pr=b.querySelector('.pr'),d=b.querySelector('.dur'),d0=d.textContent,f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');b.onclick=()=>v.paused?v.play():v.pause();v.onplay=()=>b.classList.add('on','vgo');v.onpause=()=>b.classList.remove('on');v.ontimeupdate=()=>{if(v.duration){pr.style.strokeDashoffset=100-100*v.currentTime/v.duration;d.textContent=f(v.duration-v.currentTime)}};v.onended=()=>{b.classList.remove('on','vgo');pr.style.strokeDashoffset='';d.textContent=d0;v.currentTime=0}});
+document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>{if(v.muted)return;document.querySelectorAll('video').forEach(o=>o!==v&&!o.muted&&o.pause());if(!v.closest('.vn')&&window.__rvStop)__rvStop()}));
+const fm=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0'),vns=[...document.querySelectorAll('.vn')];
+const prev=b=>{const v=b.querySelector('video');b.classList.remove('snd');v.muted=true;v.loop=true;b.querySelector('.pr').style.strokeDashoffset='';b.querySelector('.dur').textContent=b.dataset.d0;if(b.vis)v.play().catch(()=>{});else v.pause()};
+const io=new IntersectionObserver(es=>es.forEach(e=>{const b=e.target,v=b.querySelector('video');b.vis=e.isIntersecting;if(b.classList.contains('snd'))return;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
+vns.forEach(b=>{const v=b.querySelector('video'),pr=b.querySelector('.pr'),d=b.querySelector('.dur');b.dataset.d0=d.textContent;io.observe(b);
+ b.onclick=()=>{if(b.classList.contains('snd')){v.paused?v.play():v.pause();return}vns.forEach(o=>o!==b&&o.classList.contains('snd')&&prev(o));document.querySelectorAll('video').forEach(o=>o!==v&&!o.muted&&o.pause());b.classList.add('snd');v.loop=false;v.muted=false;v.currentTime=0;v.play().catch(()=>{})};
+ v.ontimeupdate=()=>{if(b.classList.contains('snd')&&v.duration){pr.style.strokeDashoffset=100-100*v.currentTime/v.duration;d.textContent=fm(v.duration-v.currentTime)}};
+ v.onended=()=>prev(b)});
+window.__rvStop=()=>vns.forEach(b=>b.classList.contains('snd')&&prev(b));
 }</script>
 </body></html>
