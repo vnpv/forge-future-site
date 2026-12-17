@@ -72,20 +72,28 @@ header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-betwe
 /* як проходить */
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 48px;margin-bottom:clamp(36px,4.4vw,64px)}
 .head .lead{max-width:28em}
-.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
-.flow>li{display:grid;grid-template-rows:auto 1fr;gap:26px}
-.vis{position:relative;aspect-ratio:5/4;border-radius:22px;background:radial-gradient(120% 90% at 50% 0%,#1f2a2a 0,#16181b 60%);border:1px solid var(--line);padding:clamp(18px,2vw,26px);display:grid;align-content:center;gap:10px;overflow:hidden}
-.vis .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#ffffff0d;border:1px solid #ffffff14;border-radius:12px;padding:11px 14px;font-size:14.5px;color:#d7d9dc}
-.vis .ch i{font-style:normal;font-size:12.5px;color:var(--mut);white-space:nowrap}
-.vis .ch.fade{opacity:.4}
-.vis .ch.on{background:#5ee0d01a;border-color:#5ee0d066;color:var(--ink)}
-.vis .ch.on i{color:var(--dk);background:var(--a);font-weight:600;padding:3px 10px;border-radius:20px}
-.vis .bub{justify-self:end;max-width:88%;background:#ffffff12;border-radius:14px 14px 4px 14px;padding:10px 13px;font-size:13.5px;color:#c9ccd0}
-.vis .bub.ai{justify-self:start;background:#5ee0d01f;border-radius:14px 14px 14px 4px;color:var(--ink)}
-.vis .tick{display:flex;gap:10px;align-items:center;font-size:14.5px;color:#d7d9dc;padding:9px 0;border-bottom:1px solid #ffffff12}.vis .tick:last-child{border:0}
-.vis .tick b{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid #ffffff40}
-.vis .tick.ok b{background:var(--a);border-color:var(--a);position:relative}.vis .tick.ok b:after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid var(--dk);border-width:0 2px 2px 0;transform:rotate(45deg)}
-.vis .ttl{font-size:12.5px;color:var(--mut);margin-bottom:2px}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+.flow>li{display:grid;grid-template-rows:auto 1fr;gap:22px}
+.vis{position:relative;aspect-ratio:1/1;border-radius:22px;background:radial-gradient(120% 90% at 50% 0%,#1f2a2a 0,#16181b 60%);border:1px solid var(--line);padding:clamp(16px,1.6vw,22px);display:flex;flex-direction:column;justify-content:center;gap:8px;overflow:hidden}
+.vis .ttl{font-size:12px;color:var(--mut);margin:0 0 4px;letter-spacing:.02em}
+.vis p{margin:0}
+.fd{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#d7d9dc}.fd b{color:var(--a);font-weight:400;width:12px}
+.fd.s{padding:7px 10px;margin-left:14px;border-radius:9px;background:#ffffff0a;border:1px solid #ffffff12}.fd.s b{width:8px;height:8px;border-radius:2px;background:#ffffff30}
+.fd.on{background:#5ee0d01a;border-color:#5ee0d066}.fd.on b{background:var(--a)}.fd i{margin-left:auto;font-style:normal;font-size:11px;color:var(--mut)}
+.sv{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px!important}.sv span{font-size:11px;padding:3px 8px;border-radius:20px;border:1px solid #5ee0d044;color:#bff3ec}
+.bd{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:4px 0 8px}.bd span{text-align:center;font-size:13.5px;padding:9px;border-radius:10px;border:1.5px dashed #ffffff40;color:#d7d9dc}.bd span.a{border:1.5px solid var(--a);color:var(--ink);background:#5ee0d01a}.bd span.g{border:0;background:var(--a);color:var(--dk);font-weight:600}
+.bd i{display:block;width:2px;height:12px;background:#ffffff40;margin:0 auto}
+.nt{font-size:12px;color:var(--mut)}
+.ss{display:flex;align-items:center;gap:10px;font-size:13.5px;color:#d7d9dc;padding:9px 12px;border-radius:11px;background:#ffffff0a;border:1px solid #ffffff12}
+.ss b{width:8px;height:8px;border-radius:50%;flex:none}.ss b.on{background:var(--a);box-shadow:0 0 0 0 #5ee0d088;animation:pulse 1.8s infinite}.ss b.ok{background:#ffffff60}
+.ss i{margin-left:auto;font-style:normal;font-size:11.5px;color:var(--mut)}
+@keyframes pulse{70%{box-shadow:0 0 0 7px #5ee0d000}100%{box-shadow:0 0 0 0 #5ee0d000}}
+.msg{display:flex;align-items:center;gap:10px;font-size:13.5px;color:#d7d9dc;padding:9px 12px;border-radius:12px 12px 12px 4px;background:#ffffff0d}
+.msg b{width:30px;height:30px;flex:none;border-radius:8px;background:#e5484d;color:#fff;font-size:9.5px;font-weight:700;display:grid;place-items:center}
+.msg b.au{background:var(--a);border-radius:50%}.msg b.au svg{width:13px;height:13px;fill:var(--dk);margin-left:2px}
+.msg b.sun{background:radial-gradient(circle,#ffd166 35%,#ffd16633 36%);border-radius:50%}
+.msg i{margin-left:auto;font-style:normal;font-size:11.5px;color:var(--mut)}
+.st{font-family:var(--hd);font-size:13px;color:var(--a);margin:0 0 8px!important}
 .flow h3{margin-bottom:10px}.flow p{color:var(--mut)}
 
 /* відгуки */
@@ -134,6 +142,29 @@ header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-betwe
 .get{list-style:none;margin:0 0 clamp(40px,5vw,64px);padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
 .get li{background:#0d0e100f;border:1px solid #0d0e1026;border-radius:18px;padding:clamp(18px,2vw,26px);display:grid;gap:8px;align-content:start}
 .get svg{width:30px;height:30px;padding:6px;border-radius:50%;background:var(--dk);stroke:var(--a);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
+.cx{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border-radius:30px;overflow:hidden;background:var(--dk);color:var(--ink);box-shadow:0 30px 80px #0d0e1040}
+.cx-in{padding:clamp(26px,3.4vw,52px);display:grid;gap:14px;align-content:start}
+.cx-k{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--a);margin:0;font-weight:600}
+.cx h3{font-size:clamp(22px,2.2vw,32px);line-height:1.15;letter-spacing:-.03em;margin:0 0 8px}
+.cx-q{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px;font-weight:600;margin:10px 0 0}
+.cx-q output{font-family:var(--hd);font-size:22px;color:var(--a)}
+.cx-ts{display:flex;flex-wrap:wrap;gap:8px}
+.cx-t{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:40px;border:1px solid #ffffff26;background:#ffffff08;color:var(--ink);font:500 14px Onest,sans-serif;cursor:pointer;transition:all .2s}
+.cx-t i{font-style:normal;font-size:12px;color:var(--mut)}
+.cx-t[aria-pressed=true]{background:var(--a);border-color:var(--a);color:var(--dk)}.cx-t[aria-pressed=true] i{color:#0d0e10a8}
+@media(hover:hover){.cx-t:hover{border-color:var(--a)}}
+#cx-x{}#calc #cxR{-webkit-appearance:none;appearance:none;width:100%;height:6px!important;min-height:0;padding:0!important;border:0!important;box-shadow:none!important;border-radius:6px;background:linear-gradient(90deg,var(--a) var(--p,14%),#ffffff26 var(--p,14%));outline:none;margin:6px 0}
+#cxR::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--ink);border:5px solid var(--a);cursor:pointer;box-shadow:0 4px 14px #0008}
+#cxR::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--ink);border:5px solid var(--a);cursor:pointer}
+.cx-sm{font-size:12.5px;color:var(--mut);margin:0}
+.cx-out{padding:clamp(26px,3.4vw,52px);background:radial-gradient(120% 80% at 100% 0,#5ee0d02e,#5ee0d000 60%),#15171a;border-left:1px solid #ffffff12;display:flex;flex-direction:column;gap:10px}
+.cx-big{margin:0;font-size:16px;color:#c9cdd2}.cx-big b{display:block;font-family:var(--hd);font-weight:500;font-size:clamp(40px,4.4vw,64px);line-height:1.02;letter-spacing:-.045em;color:var(--ink)}
+.cx-big.t b{color:var(--a)}
+.cx-fun{margin:4px 0 0;font-size:15px;color:var(--ink);padding:10px 14px;border-radius:14px;background:#5ee0d014;border:1px solid #5ee0d033;align-self:flex-start}.cx-fun b{color:var(--a)}
+.cx-pr{margin-top:auto;padding-top:22px;border-top:1px solid #ffffff14;display:grid;gap:8px}
+.cx-pr p{margin:0;font-size:14.5px;color:#b9bdc2;line-height:1.5}.cx-pr p b{color:var(--ink)}
+.cx-w{display:flex;justify-content:space-between;align-items:baseline;font-size:14px!important;color:var(--mut)!important}.cx-w span{font-family:var(--hd);font-size:26px;color:var(--ink)}
+.bump{animation:bump .35s}@keyframes bump{40%{transform:scale(1.04)}}
 .get b{font-family:var(--hd);font-weight:500;font-size:clamp(17px,1.4vw,20px);line-height:1.2;letter-spacing:-.02em}
 .get span{font-size:15px;opacity:.75;line-height:1.45}
 .pay .eq{margin-top:0}
@@ -195,7 +226,7 @@ form .btn{justify-content:center}
  .cap{display:none}
  .cs{grid-template-columns:minmax(0,1fr)}.c,.c.big{grid-column:auto;padding:24px 20px;border-radius:22px}.c .row{gap:14px}
  .flow,.about,.two,.reels{grid-template-columns:minmax(0,1fr)}
- .flow>li{gap:20px}.vis{aspect-ratio:auto;min-height:220px}
+ .flow{gap:34px}.vis{aspect-ratio:auto;min-height:0}.cx{grid-template-columns:minmax(0,1fr)}.cx-out{border-left:0;border-top:1px solid #ffffff12}
  .rv{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,20px));padding-inline:max(5vw,20px);scroll-padding-inline:max(5vw,20px);scrollbar-width:none;overscroll-behavior-x:contain}.rv::-webkit-scrollbar{display:none}
  .rs{flex:0 0 84%;scroll-snap-align:start;padding:34px 22px 26px}
  .vn{width:min(64vw,250px)}
@@ -261,32 +292,57 @@ form .btn{justify-content:center}
 </div></section>
 
 <section class="band" id="yak"><div class="in">
- <div class="head"><h2>Як проходить зустріч</h2><p class="lead">Ви, я і ваш компʼютер. Без теорії.</p></div>
+ <div class="head"><div><h2>Як проходить зустріч</h2><p class="lead">До двох годин онлайн. Ви, я і ваш компʼютер.</p></div></div>
  <ol class="flow">
-  <li><div class="vis" aria-hidden="true"><p class="ttl">Що ви робите самі</p><p class="ch">Відповіді клієнтам<i>щодня</i></p><p class="ch">Звіт за тиждень<i>п'ятниця</i></p><p class="ch">Тексти для постів<i>вечорами</i></p><p class="ch">Рахунки<i>щомісяця</i></p></div><div><h3>Розповідаєте про свій день</h3><p>Що робите самі, хоча давно набридло.</p></div></li>
-  <li><div class="vis" aria-hidden="true"><p class="ch on">Відповіді клієнтам<i>робить ШІ</i></p><p class="bub">Скільки коштує доставка до Львова?</p><p class="bub ai">Доставка Новою поштою 1–2 дні. Оформити замовлення?</p></div><div><h3>Одну задачу віддаємо ШІ</h3><p>Налаштовуємо на вашому компʼютері. Ви пробуєте, я поруч.</p></div></li>
-  <li><div class="vis" aria-hidden="true"><p class="ttl">Ваш план</p><p class="tick ok"><b></b>Відповіді клієнтам</p><p class="tick"><b></b>Звіт за тиждень</p><p class="tick"><b></b>Тексти для постів</p><p class="tick"><b></b>Рахунки</p></div><div><h3>Йдете з планом</h3><p>Що віддати ШІ далі. І як це зробити без мене.</p></div></li>
+  <li><div class="vis" aria-hidden="true"><p class="ttl">Ваш компʼютер</p>
+    <p class="fd"><b>▾</b>Мій бізнес</p><p class="fd s on"><b></b>паспорт бізнесу<i>хто ви, що продаєте</i></p><p class="fd s"><b></b>реклама</p><p class="fd s"><b></b>клієнти</p>
+    <p class="sv"><span>Instagram</span><span>Google</span><span>Gmail</span><span>CRM</span></p></div>
+   <div><p class="st">01</p><h3>Claude вивчає ваш бізнес</h3><p>Ставимо Claude Code. Збираємо паспорт бізнесу і підключаємо ваші сервіси. Далі Claude відповідає як людина з команди.</p></div></li>
+  <li><div class="vis" aria-hidden="true"><p class="ttl">Дошка</p>
+    <div class="bd"><span>Вузьке місце</span><i></i><span class="a">ШІ-агент</span><i></i><span class="g">Гроші</span></div>
+    <p class="nt">Де все тримається на одній людині?</p><p class="nt">Що можна віддати ШІ вже сьогодні?</p></div>
+   <div><p class="st">02</p><h3>Шукаємо, де застрягли гроші</h3><p>Малюємо ваш бізнес на дошці. Знаходимо точки росту і те, що вже сьогодні робитиме ШІ.</p></div></li>
+  <li><div class="vis" aria-hidden="true"><p class="ttl">Сесії Claude</p>
+    <p class="ss"><b class="on"></b>Реклама<i>працює</i></p><p class="ss"><b class="on"></b>Google Maps<i>працює</i></p><p class="ss"><b class="ok"></b>Сайт<i>готово</i></p><p class="ss"><b class="on"></b>CRM<i>працює</i></p></div>
+   <div><p class="st">03</p><h3>Кожен напрям веде своя сесія</h3><p>Вони працюють паралельно, навіть поки ви спите. Задачу можна надиктувати голосом або дати з телефона.</p></div></li>
+  <li><div class="vis" aria-hidden="true"><p class="ttl">Telegram</p>
+    <p class="msg"><b>PDF</b>Підсумки зустрічі<i>звіт</i></p><p class="msg"><b class="au"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></b>Аудіопереказ<i>слухати</i></p><p class="msg"><b class="sun"></b>Ранковий звіт від Claude<i>щодня</i></p></div>
+   <div><p class="st">04</p><h3>Йдете з планом</h3><p>Після зустрічі отримуєте PDF-звіт і аудіопереказ: що налаштували і що робити далі. Claude щоранку звітує сам.</p></div></li>
  </ol>
 </div></section>
 
 
 
 <section class="band pay" id="price"><div class="in">
- <div class="head"><h2>Ціну називаєте ви</h2><p class="lead">Після зустрічі, коли вже бачите результат. Без передоплати.</p></div>
- <h3 class="ph3">Що ви отримаєте</h3>
+ <div class="head"><div><h2>Що ви отримаєте</h2><p class="lead">За одну зустріч. Без передоплати.</p></div></div>
  <ul class="get">
-  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>ШІ, налаштований під вашу задачу</b><span>На вашому компʼютері. Працює вже після зустрічі.</span></li>
-  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Запис зустрічі</b><span>Щоб повторити кожен крок без мене.</span></li>
-  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Підсумок у Telegram</b><span>Що зробили, що налаштували, що далі.</span></li>
-  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>План</b><span>Що віддати ШІ наступним і в якому порядку.</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Claude Code під ваш бізнес</b><span>Папка, паспорт бізнесу і ваші сервіси. Працює вже після зустрічі.</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Команда з сесій</b><span>Кожен напрям веде своя сесія. Паралельно і без вас.</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Звіт і аудіопереказ</b><span>PDF і аудіо: що налаштували, чому навчились, що далі.</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>План наступних кроків</b><span>Що віддати ШІ далі. І як це зробити без мене.</span></li>
  </ul>
- <h3 class="ph3">Як порахувати суму</h3>
- <div class="eq" role="img" aria-label="Години на тиждень, які забрав ШІ, помножити на ціну вашої години, дорівнює вашій сумі">
-  <div><b>Години на тиждень</b><span>які тепер працює ШІ замість вас</span></div><i>×</i>
-  <div><b>Ціна вашої години</b><span>скільки ви коштуєте як власник</span></div><i>=</i>
-  <div class="r"><b>Ваша сума</b><span>ваш перший тиждень без цієї роботи</span></div>
+ <div class="cx" id="calc">
+  <div class="cx-in">
+   <p class="cx-k">Калькулятор</p>
+   <h3>Скільки часу вам поверне ШІ?</h3>
+   <p class="cx-q">Що з цього ви робите руками?</p>
+   <div class="cx-ts"><button type="button" class="cx-t" data-h="5" aria-pressed="true">Відповіді клієнтам<i>~5 год/тиж</i></button><button type="button" class="cx-t" data-h="3" aria-pressed="true">Звіти й таблиці<i>~3 год/тиж</i></button><button type="button" class="cx-t" data-h="4" aria-pressed="false">Реклама і контент<i>~4 год/тиж</i></button><button type="button" class="cx-t" data-h="3" aria-pressed="false">Документи й рахунки<i>~3 год/тиж</i></button><button type="button" class="cx-t" data-h="3" aria-pressed="false">Пошук клієнтів<i>~3 год/тиж</i></button><button type="button" class="cx-t" data-h="2" aria-pressed="false">Листування з командою<i>~2 год/тиж</i></button></div>
+   <label class="cx-q" for="cxR">Скільки коштує ваша година <output id="cxRo">$30</output></label>
+   <input type="range" id="cxR" min="10" max="150" step="5" value="30">
+   <p class="cx-sm">Рахуємо, що ШІ забере хоча б половину цієї роботи.</p>
+  </div>
+  <div class="cx-out" aria-live="polite">
+   <p class="cx-k">ШІ поверне вам</p>
+   <p class="cx-big"><b id="cxH">17</b> годин на місяць</p>
+   <p class="cx-big t"><b id="cxY">$11 500</b> на рік</p>
+   <p class="cx-fun">Це <b id="cxV">5</b> тижнів відпустки щороку</p>
+   <div class="cx-pr">
+    <p><b>Ціну називаєте ви.</b> Після зустрічі, коли вже бачите результат. Скільки вам вартий один такий тиждень?</p>
+    <p class="cx-w">1 тиждень <span id="cxW">$120</span></p>
+    <p class="cx-sm">Не допомогло, не платите.</p>
+   </div>
+  </div>
  </div>
- <p class="why">Чому так: хочу, щоб ціну ставив результат, а не я.</p>
 </div></section>
 
 <section class="band"><div class="in about">
@@ -295,7 +351,7 @@ form .btn{justify-content:center}
   <h2>Хто проводить</h2>
   <p>Іван Первой. 15 років в IT: був продакт-менеджером, потім CEO. Тепер щодня віддаю роботу ШІ, від звітів до цього сайту.</p>
   <p>На зустрічі показую те, що роблю сам. Робити за вас не буду: навчу, і далі ви самі.</p>
-  <ul><li>Формат<span>1 на 1, на вашому компʼютері</span></li><li>Що потрібно від вас<span>компʼютер і одна задача, яка набридла</span></li><li>Після зустрічі<span>запис, підсумок і план</span></li></ul>
+  <ul><li>Формат<span>1 на 1, на вашому компʼютері</span></li><li>Що потрібно від вас<span>компʼютер і одна задача, яка набридла</span></li><li>Після зустрічі<span>PDF-звіт, аудіопереказ і план</span></li></ul>
  </div>
 </div></section>
 
@@ -358,5 +414,11 @@ vns.forEach(b=>{const v=b.querySelector('video'),pr=b.querySelector('.pr'),d=b.q
  v.ontimeupdate=()=>{if(b.classList.contains('snd')&&v.duration){pr.style.strokeDashoffset=100-100*v.currentTime/v.duration;d.textContent=fm(v.duration-v.currentTime)}};
  v.onended=()=>prev(b)});
 window.__rvStop=()=>vns.forEach(b=>b.classList.contains('snd')&&prev(b));
+(()=>{const T=[...document.querySelectorAll('.cx-t')],R=document.getElementById('cxR');if(!R)return;const $$=i=>document.getElementById(i),fm=n=>'$'+Math.round(n).toLocaleString('uk-UA');
+const calc=()=>{const H=T.reduce((a,t)=>a+(t.getAttribute('aria-pressed')==='true'?+t.dataset.h:0),0),r=+R.value,S=H*.5;
+R.style.setProperty('--p',((r-R.min)/(R.max-R.min)*100)+'%');$$('cxRo').textContent='$'+r;
+const set=(id,v)=>{const e=$$(id);if(e.textContent!==v){e.textContent=v;e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}};
+set('cxH',String(Math.round(S*4.3)));set('cxY',fm(Math.round(S*r*48/100)*100));set('cxV',String(Math.round(S*48/40)));set('cxW',fm(S*r))};
+T.forEach(t=>t.onclick=()=>{t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')==='true'?'false':'true');calc()});R.oninput=calc;calc()})();
 }</script>
 </body></html>
