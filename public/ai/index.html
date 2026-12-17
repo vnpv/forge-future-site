@@ -52,12 +52,19 @@ header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-betwe
 
 /* факти */
 .give{padding-block:clamp(64px,8vw,120px)}
-.gv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
-.gv li{background:linear-gradient(180deg,#191c1f,#131518);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,2.4vw,32px);display:grid;gap:12px;align-content:start;min-height:clamp(200px,17vw,250px)}
-.gv .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#5ee0d01a;color:var(--a);margin-bottom:clamp(12px,2vw,28px)}
-.gv .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.gv b{font-family:var(--hd);font-weight:500;font-size:clamp(19px,1.6vw,23px);line-height:1.2;letter-spacing:-.02em}
-.gv span{color:var(--mut);font-size:15.5px;line-height:1.5}
+.cs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.c{grid-column:span 2;position:relative;display:flex;flex-direction:column;gap:10px;padding:clamp(24px,2.4vw,34px);border-radius:26px;background:radial-gradient(100% 60% at 0 0,#5ee0d00f,#5ee0d000 60%),linear-gradient(180deg,#1a1d21,#131518);border:1px solid #ffffff14;box-shadow:inset 0 1px 0 #ffffff0d}
+.c.big{grid-column:span 3;padding:clamp(28px,3vw,44px)}
+.c .k{font-size:13px;color:var(--mut);margin:0 0 6px;letter-spacing:.01em}
+.c .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:8px}
+.c .n{white-space:nowrap;font-family:var(--hd);font-weight:500;font-size:clamp(30px,2.8vw,44px);line-height:1;letter-spacing:-.04em;color:var(--a);margin:0}
+.c.big .n{font-size:clamp(38px,3.8vw,60px)}
+.c .nl{font-size:13.5px;color:#c9cdd2;line-height:1.4;margin:6px 0 0;max-width:20em}
+.c h3{font-size:clamp(17px,1.4vw,21px);line-height:1.25;letter-spacing:-.02em;margin:14px 0 0}
+.c .d{font-size:14.5px;line-height:1.55;color:#a9aeb4;margin:0}
+.c .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.c .chips span{font-size:12.5px;font-weight:500;padding:5px 11px;border-radius:30px;background:#5ee0d012;border:1px solid #5ee0d033;color:#d9f7f3}
+.c .ow{margin:auto 0 0;padding-top:14px;font-size:13px;color:var(--mut);border-top:1px solid #ffffff10}
 .give .note{margin-top:clamp(20px,2.4vw,32px);font-size:16px}.give .note a{color:var(--a);font-weight:600}
 
 /* як проходить */
@@ -87,7 +94,7 @@ header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-betwe
 .nav button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
 .nav button:disabled{opacity:.3;cursor:default}
 @media(hover:hover){.nav button:not(:disabled):hover{border-color:var(--a);color:var(--a)}}
-#vidhuky .head{margin-bottom:clamp(40px,5vw,72px)}#vidhuky .head .lead{margin-top:14px}
+#vidhuky .head{margin-bottom:clamp(40px,5vw,72px)}.head h2+.lead{margin-top:14px}
 #vidhuky .nav{display:none}
 .rv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,28px)}
 .rs{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(34px,3.2vw,48px) clamp(22px,2.2vw,34px) clamp(26px,2.4vw,34px);border-radius:30px;background:radial-gradient(120% 70% at 50% 0,#5ee0d012,#5ee0d000 60%),linear-gradient(180deg,#1a1d21,#131518);border:1px solid #ffffff14;box-shadow:inset 0 1px 0 #ffffff0d}
@@ -184,7 +191,7 @@ form .btn{justify-content:center}
  .hero .ph:after{background:linear-gradient(0deg,var(--bg) 0,#0d0e1000 45%)}
  .hero .tx{padding:0 max(5vw,20px) 56px;margin-top:-110px;position:relative;z-index:1;gap:22px}
  .cap{display:none}
- .gv{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gv li{padding:18px 16px;min-height:0;border-radius:18px}.gv .ic{width:42px;height:42px;border-radius:13px;margin-bottom:6px}.gv .ic svg{width:20px;height:20px}.gv b{font-size:17px}.gv span{font-size:14px}
+ .cs{grid-template-columns:minmax(0,1fr)}.c,.c.big{grid-column:auto;padding:24px 20px;border-radius:22px}.c .row{gap:14px}
  .flow,.about,.two,.reels{grid-template-columns:minmax(0,1fr)}
  .flow>li{gap:20px}.vis{aspect-ratio:auto;min-height:220px}
  .rv{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,20px));padding-inline:max(5vw,20px);scroll-padding-inline:max(5vw,20px);scrollbar-width:none;overscroll-behavior-x:contain}.rv::-webkit-scrollbar{display:none}
@@ -219,14 +226,29 @@ form .btn{justify-content:center}
 
 
 <section class="band give" id="shcho"><div class="in">
- <div class="head"><h2>Що можна віддати ШІ вже на першій зустрічі</h2><p class="lead">Беремо те, що забирає у вас найбільше часу.</p></div>
- <ul class="gv">
-  <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></span><b>Відповіді клієнтам</b><span>У Direct і Telegram. Навіть коли ви спите.</span></li>
-  <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></span><b>Тексти й пости</b><span>Описи товарів, розсилки, пости. У вашому стилі.</span></li>
-  <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M9.5 9.5V20"/></svg></span><b>Звіти й таблиці</b><span>Цифри збираються самі. Без копіювання вручну.</span></li>
-  <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="13" height="13" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><b>Ролики про товар</b><span>Без камери і монтажера.</span></li>
+ <div class="head"><div><h2>Що змінилось за одну зустріч</h2><p class="lead">Пʼять бізнесів, пʼять сесій. Цифри з наших записів і їхніх відгуків.</p></div></div>
+ <ul class="cs">
+  <li class="c big"><p class="k">Magic Balloons · декор з кульок · Калгарі, Канада</p>
+   <div class="row"><div><p class="n">6</p><p class="nl">напрямів працюють, поки власник спить</p></div><div><p class="n">$2,46</p><p class="nl">за переписку в рекламі замість ≈ $4</p></div></div>
+   <h3>Claude Code став командою маркетингу</h3>
+   <p class="d">За 1,5 години перейшли з чатів у Claude Code. Claude вивчив бізнес, і в кожного напряму тепер своя сесія:</p>
+   <p class="chips"><span>Реклама Meta</span><span>Google Ads</span><span>Сайт</span><span>Google Maps</span><span>Instagram</span><span>CRM</span></p>
+   <p class="d">Вранці власник читає звіт. Там 8 гіпотез для реклами, план виходу в топ Google Maps і CRM для повторних продажів.</p>
+   <p class="ow">Денис, власник</p></li>
+  <li class="c big"><p class="k">Водолій · інженерні системи, монтаж, тендери</p>
+   <div class="row"><div><p class="n">$20k</p><p class="nl">заблокованих оплат: план відкрити за 1 день</p></div><div><p class="n">3</p><p class="nl">нові напрями без бригад</p></div></div>
+   <h3>Інженер 60+ став AI-інженером</h3>
+   <p class="d">Замовник не платить, поки не закриті зауваження до документації. На зустрічі побачили: агент закриває їх разом з інженером за день замість місяця.</p>
+   <p class="chips"><span>Поставки, 15%</span><span>Тендери Prozorro</span><span>Проєктування з 3D, 5%</span></p>
+   <p class="ow">Макс, власник</p></li>
+  <li class="c"><p class="k">TendoMed · медичний центр · Біла Церква</p><p class="n">1 запит</p><p class="nl">і звіт за день, тиждень чи місяць</p>
+   <h3>Звіти без персоналу</h3><p class="d">Реклама, CRM і робота лікарів в одному місці. Раніше звіти треба було випрошувати. Тепер бачить прогалини одразу і виправляє.</p><p class="ow">Олександр, власник</p></li>
+  <li class="c"><p class="k">Optomania · товари для саду оптом</p><p class="n">2 тижні</p><p class="nl">і власні програми без програміста</p>
+   <h3>Склад і CRM синхронізовані</h3><p class="d">Програми для синхронізації процесів і сайт-односторінка. Claude простими словами пояснює, що змінив програміст.</p><p class="ow">Євген, власник</p></li>
+  <li class="c"><p class="k">Berserk Club · спільнота і магазин</p><p class="n">5 годин</p><p class="nl">і готовий застосунок у Telegram</p>
+   <h3>З чатів у свої інструменти</h3><p class="d">Раніше користувався ШІ лише в чатах. Після кількох днів у Claude Code зібрав застосунок сам.</p><p class="ow">Алекс, власник</p></li>
  </ul>
- <p class="note">Не знаєте, що віддати першим? Розберемося на зустрічі.</p>
+ <p class="note">Що з цього підійде вам, розберемо на зустрічі. <a href="#vidhuky">Їхні відгуки нижче</a></p>
 </div></section>
 
 <section class="band alt" id="vidhuky"><div class="in">
