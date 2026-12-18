@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
       { source: "/kuty", destination: "/kutova-misiya.html" },
       // Консультації з ШІ для підприємців (статична сторінка, збирається з materials/forge-future/site-drafts/ff-2-0/prod.py)
       { source: "/ai", destination: "/ai/index.html" },
+      // Безкоштовний курс «AI для підприємців. База» (materials/forge-future/site-drafts/ai-baza/build.py)
+      { source: "/ai/baza", destination: "/ai/baza/index.html" },
     ];
   },
   async headers() {
