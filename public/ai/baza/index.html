@@ -2,7 +2,7 @@
 <html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI для підприємців. База: Claude, який знає ваш бізнес. Forge Future</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Безкоштовний відеокурс: ставимо й налаштовуємо Claude на живому бізнесі. розбір бізнесу і 13 коротких уроків, без програміста.">
+<meta name="description" content="Безкоштовний відеокурс: ставимо й налаштовуємо Claude на живому бізнесі. Розбір бізнесу і 13 коротких уроків, без програміста.">
 <meta property="og:title" content="Claude, який знає ваш бізнес. Налаштуйте за один вечір">
 <meta property="og:description" content="Розбір бізнесу і 13 коротких уроків на живому бізнесі. Без програміста і без коду.">
 <meta property="og:image" content="https://forge-future.com/ai/baza/og.jpg">
@@ -10,122 +10,200 @@
 <meta name="theme-color" content="#0d0e10">
 <link rel="icon" href="/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0d0e10;--s:#15171a;--s2:#1b1d21;--line:#ffffff17;--ink:#f2f0ea;--mut:#9da3aa;--a:#5ee0d0;--dk:#0d0e10;--hd:Unbounded,"Arial Black",sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Onest,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block} a{color:inherit}
-h1,h2,h3{font-family:var(--hd);font-weight:500;letter-spacing:-.02em;margin:0}
-h1{font-size:clamp(34px,4.6vw,64px);line-height:1.06}
-h2{font-size:clamp(28px,3.4vw,46px);line-height:1.08}
-h3{font-size:clamp(19px,1.6vw,24px);line-height:1.25}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Onest,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}a{color:inherit}button{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--hd);font-weight:500;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(34px,4.4vw,62px);line-height:1.05}
+h2{font-size:clamp(26px,3vw,40px);line-height:1.1}
 p{margin:0}
-header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px max(5vw,20px);background:#0d0e10cc;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--hd);font-weight:500;font-size:15px;text-decoration:none}
-.logo svg{width:20px;height:18px;fill:var(--a)}
-.hb{font-size:15px;font-weight:600;text-decoration:none;border:1px solid #ffffff3d;border-radius:999px;padding:10px 18px}
-.hb:hover{border-color:var(--a);color:var(--a)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,20px)}
-.hero{padding:clamp(56px,9vw,120px) 0 clamp(40px,6vw,72px)}
-.kick{display:inline-flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
-.kick span{border:1px solid #5ee0d055;color:var(--a);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-.lead{font-size:clamp(18px,1.5vw,21px);color:#c9ccd0;max-width:36em;margin-top:24px}
-.btn{display:inline-flex;align-items:center;gap:12px;background:var(--a);color:var(--dk);font-weight:600;font-size:17px;padding:18px 28px;border-radius:999px;text-decoration:none;margin-top:34px}
-.btn:hover{background:#7ff0e2}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:56px}
-.facts div{background:var(--s);border:1px solid var(--line);border-radius:18px;padding:22px}
-.facts b{display:block;font-family:var(--hd);font-weight:500;font-size:clamp(22px,2.4vw,30px);color:var(--a)}
-.facts span{color:var(--mut);font-size:15px}
-.case{background:var(--s);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,44px);margin:8px 0 64px}
-.case p{color:#c9ccd0;margin-top:14px;max-width:44em}
-.les{border-top:1px solid var(--line);padding:44px 0}
-.lh{display:flex;gap:20px;align-items:flex-start;margin-bottom:22px}
-.num{font-family:var(--hd);font-size:15px;color:var(--a);border:1px solid #5ee0d055;border-radius:10px;padding:6px 10px;flex:none}
-.dur{display:inline-block;color:var(--mut);font-size:14px;margin-top:6px}
+header{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(4vw,20px);background:#0d0e10d9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--hd);font-weight:500;font-size:15px;text-decoration:none}.logo svg{width:20px;height:18px;fill:var(--a)}
+.hp{display:flex;align-items:center;gap:14px}
+.hpr{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}.hpr i{display:block;width:120px;height:6px;border-radius:6px;background:#ffffff14;overflow:hidden}.hpr i b{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c8cff,#5ee0d0);border-radius:6px;transition:width .5s}
+.hb{font-size:14px;font-weight:600;text-decoration:none;border:1px solid #ffffff3d;border-radius:999px;padding:9px 16px}.hb:hover{border-color:var(--a);color:var(--a)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,20px)}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--a);color:var(--dk);font-weight:600;font-size:17px;padding:17px 26px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:#7ff0e2;transform:translateY(-1px)}.btn svg{width:18px;height:18px}
+.gh{display:inline-flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;padding:16px 4px;color:var(--ink);border-bottom:1px solid #ffffff40}.gh:hover{color:var(--a);border-color:var(--a)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;padding:clamp(40px,6vw,84px) 0 clamp(36px,5vw,64px)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.meta span{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;padding:7px 13px;border-radius:999px;background:#ffffff0b;border:1px solid #ffffff1f}
+.meta .fr{background:#5ee0d01f;border-color:#5ee0d066;color:var(--a)}
+.lead{font-size:clamp(17px,1.4vw,20px);color:#c9ccd0;max-width:34em;margin-top:20px}
+.hcta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:30px}
+.hv{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/10;background:#000;box-shadow:0 40px 100px -40px #5ee0d055,0 0 0 1px #ffffff1a;cursor:pointer;border:0;padding:0;display:block;width:100%}
+.hv img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.hv:hover img{transform:scale(1.03)}
+.hv:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0d0e10e6,#0d0e1000 55%)}
+.hv .play{position:absolute;z-index:2;left:24px;bottom:22px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px;color:#fff;text-align:left}
+.hv .play i{width:54px;height:54px;border-radius:50%;background:var(--a);display:grid;place-items:center;flex:none}.hv .play svg{width:22px;height:22px;fill:var(--dk);margin-left:3px}
+.hv .play small{display:block;color:#c9ccd0;font-weight:400;font-size:13px}
+.hv .st{position:absolute;z-index:2;top:16px;left:16px;display:flex;gap:6px}
+.hv .st span{width:30px;height:5px;border-radius:5px;background:var(--c)}
+.res{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:start;padding:clamp(28px,4vw,48px);border-radius:28px;background:radial-gradient(80% 120% at 0 0,#5ee0d014,transparent 60%),var(--s);border:1px solid var(--line)}
+.res p{color:var(--mut);margin-top:12px}
+.res ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res li{position:relative;padding:18px 18px 18px 58px;border-radius:18px;background:color-mix(in srgb,var(--c) 9%,#121417);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.res li i{position:absolute;left:18px;top:19px;width:26px;height:26px;border-radius:50%;background:var(--c)}
+.res li i:after{content:"";position:absolute;left:9.5px;top:5.5px;width:6px;height:11px;border:solid var(--dk);border-width:0 2.4px 2.4px 0;transform:rotate(45deg)}
+.res b{display:block;font-size:16.5px;line-height:1.3}.res span{display:block;font-size:14.5px;color:#aab0b6;margin-top:4px;line-height:1.45}
+.klas{padding:clamp(48px,6vw,88px) 0 clamp(24px,3vw,40px)}
+.kh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
+.kh p{color:var(--mut);margin-top:10px}
+.kg{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+.stage{position:sticky;top:84px}
+.les{padding:12px 12px 24px;border-radius:26px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 10%,#16181b),#121417 45%);border:1px solid color-mix(in srgb,var(--c) 28%,#ffffff10)}
 .yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:18px;overflow:hidden;background:#000;cursor:pointer}
-.yt img{width:100%;height:100%;object-fit:cover;transition:opacity .2s}
-.yt:hover img{opacity:.85}
-.yt .play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:var(--a);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 40px #0008}
-.yt .play svg{width:34px;height:34px;fill:var(--dk);margin-left:4px}
+.yt img{width:100%;height:100%;object-fit:cover;transition:opacity .2s}.yt:hover img{opacity:.88}
+.yt .play{position:absolute;inset:0;margin:auto;width:78px;height:78px;border-radius:50%;background:var(--a);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 40px #0008;transition:transform .2s}.yt:hover .play{transform:scale(1.07)}
+.yt .play svg{width:30px;height:30px;fill:var(--dk);margin-left:4px}
 .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.yt.soon{cursor:default}.yt.soon img{opacity:.55}.yt .badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 22px;border-radius:999px;background:#0d0e10cc;border:1px solid #5ee0d055;color:#f2f0ea;font:600 16px Onest}
-.lb{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;margin-top:24px}
-.lb>p{color:#c9ccd0}
-.todo{background:var(--s);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
-.todo b{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--a)}
-.todo ul{margin:12px 0 0;padding:0;list-style:none}
-.todo li{position:relative;padding-left:26px;margin-top:8px;font-size:16px}
-.todo li:before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:2px;transform:rotate(45deg);background:var(--a)}
-.instr{grid-column:1/-1;background:#0a0b0c;border:1px solid #5ee0d044;border-radius:16px;overflow:hidden}
-.ih{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
-.copy{background:var(--a);color:var(--dk);border:0;border-radius:999px;padding:9px 16px;font:600 14px Onest,sans-serif;cursor:pointer}
-pre{margin:0;padding:18px;max-height:340px;overflow:auto;font:13px/1.5 ui-monospace,Menlo,monospace;color:#c9ccd0;white-space:pre-wrap}
-.ready{margin:40px 0;background:var(--s);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,44px)}
-.ready ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
-.ready label{display:flex;gap:14px;align-items:flex-start;font-size:18px;cursor:pointer}
-.ready input{width:22px;height:22px;accent-color:var(--a);flex:none;margin-top:3px}
-.cta{padding:clamp(56px,8vw,110px) 0;text-align:left}
-.cta p{color:#c9ccd0;margin-top:18px;max-width:36em;font-size:19px}
-.ps{color:var(--mut);margin-top:40px;font-size:16px;max-width:40em}
-footer{border-top:1px solid var(--line);padding:28px max(5vw,20px);color:var(--mut);font-size:14px}
-@media(max-width:760px){.facts{grid-template-columns:1fr}.lb{grid-template-columns:1fr}.yt .play{width:64px;height:64px}}
+.yt.soon{cursor:default}.yt.soon img{opacity:.5}.yt .badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 22px;border-radius:999px;background:#0d0e10d9;border:1px solid #5ee0d055;font-weight:600;white-space:nowrap}
+.les>:not(.yt){margin-left:12px;margin-right:12px}
+.lm{display:flex;align-items:center;gap:12px;margin-top:20px;font-size:14px;color:var(--mut)}
+.tag{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c);padding:5px 10px;border-radius:30px;background:color-mix(in srgb,var(--c) 14%,transparent)}
+.les h3{font-size:clamp(22px,2.2vw,30px);line-height:1.15;margin-top:12px}
+.wh{color:#c9ccd0;margin-top:12px;max-width:44em;font-size:16.5px}
+.todo{margin-top:18px;padding:16px 18px;border-radius:16px;background:#ffffff08;border:1px solid #ffffff14}
+.todo b{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.todo ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.todo li{position:relative;padding-left:24px;font-size:15.5px;line-height:1.5}
+.todo li:before{content:"";position:absolute;left:2px;top:.5em;width:9px;height:9px;border-radius:2px;transform:rotate(45deg);background:var(--c)}
+.instr{margin-top:14px;background:#0a0b0c;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-radius:16px;overflow:hidden}
+.ih{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.copy{background:var(--a);color:var(--dk);border:0;border-radius:999px;padding:8px 15px;font-weight:600;font-size:14px;cursor:pointer}
+pre{margin:0;padding:16px;max-height:260px;overflow:auto;font:13px/1.5 ui-monospace,Menlo,monospace;color:#c9ccd0;white-space:pre-wrap}
+.acts{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}
+.dn{display:inline-flex;align-items:center;gap:10px;background:none;border:1px solid #ffffff2e;border-radius:999px;padding:11px 18px 11px 12px;font-weight:600;font-size:15px;cursor:pointer;transition:border-color .2s,background .2s}
+.dn i{width:20px;height:20px;border-radius:50%;border:2px solid #ffffff55;position:relative;flex:none}
+.dn.on{background:color-mix(in srgb,var(--c) 18%,transparent);border-color:var(--c)}.dn.on i{background:var(--c);border-color:var(--c)}
+.dn.on i:after{content:"";position:absolute;left:5px;top:1.5px;width:5px;height:9px;border:solid var(--dk);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.nx{display:inline-flex;align-items:center;gap:10px;background:var(--c);color:var(--dk);border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}.nx svg{width:17px;height:17px}
+.pl{border-radius:24px;background:var(--s);border:1px solid var(--line);padding:10px;max-height:calc(100vh - 110px);overflow:auto;position:sticky;top:84px;scrollbar-width:thin}
+.md+.md{margin-top:8px}
+.mh{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:2px 10px;padding:12px 10px 8px}
+.mn{grid-row:span 2;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dk);background:var(--c);padding:4px 8px;border-radius:8px;align-self:center}
+.mh b{font-family:var(--hd);font-weight:500;font-size:15px;letter-spacing:-.01em}.mh small{color:var(--mut);font-size:12.5px}
+.md ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.pi{width:100%;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;padding:8px;border:0;border-radius:14px;background:none;cursor:pointer;text-align:left;transition:background .2s}
+.pi:hover{background:#ffffff0a}.pi.on{background:color-mix(in srgb,var(--c) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 50%,transparent)}
+.pt{position:relative;border-radius:9px;overflow:hidden;aspect-ratio:16/9;background:#000}.pt img{width:100%;height:100%;object-fit:cover}
+.ck{position:absolute;inset:0;background:#0d0e10b3;display:none;place-items:center}
+.pi.ok .ck{display:grid}.ck:after{content:"";width:22px;height:22px;border-radius:50%;background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d0e10' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.px{display:grid;gap:1px;line-height:1.3}.px b{font-size:12px;color:var(--c);font-weight:700}.px span{font-size:14px;font-weight:500}.px small{font-size:12px;color:var(--mut);display:flex;gap:8px;align-items:center}
+.sn{font-style:normal;font-size:11px;padding:1px 7px;border-radius:20px;background:#ffffff14;color:#c9ccd0}
+.ready{margin:clamp(40px,5vw,72px) 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:clamp(28px,4vw,48px);border-radius:28px;background:linear-gradient(135deg,#5ee0d0,#7ff0e2);color:var(--dk)}
+.ready p{margin-top:12px;font-size:17px}.ready h2{color:var(--dk)}
+.ready ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;align-content:start}
+.ready label{display:flex;gap:14px;align-items:center;font-size:17px;font-weight:600;cursor:pointer;padding:14px 16px;border-radius:16px;background:#ffffff73;transition:background .2s}
+.ready label:has(input:checked){background:#0d0e10;color:var(--a)}
+.ready input{width:22px;height:22px;accent-color:#0d0e10;flex:none;margin:0}
+.ready .btn{background:var(--dk);color:var(--a);margin-top:22px}.ready .btn:hover{background:#1b1d21}
+.cta{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end;padding:clamp(56px,7vw,96px) 0 32px}
+.cta p{color:#c9ccd0;margin-top:16px;font-size:18px;max-width:34em}
+.pr{padding:24px;border-radius:22px;background:var(--s);border:1px solid var(--line)}
+.pr .k{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0}
+.pr .v{font-family:var(--hd);font-size:clamp(34px,3.6vw,48px);color:var(--a);line-height:1.1;margin:6px 0 8px}
+.pr p{font-size:15px;margin:0 0 18px;color:#c9ccd0}
+.ps{color:var(--mut);font-size:15px;max-width:44em;padding-bottom:40px}.ps a{color:var(--a)}
+footer{border-top:1px solid var(--line);padding:24px max(4vw,20px);color:var(--mut);font-size:14px}
+@media(max-width:980px){
+ .hero,.res,.ready,.cta{grid-template-columns:minmax(0,1fr)}
+ .kg{grid-template-columns:minmax(0,1fr)}.stage,.pl{position:static;max-height:none}
+ .hpr i{width:64px}
+}
+@media(max-width:640px){
+ .res ul{grid-template-columns:minmax(0,1fr)}.hpr span{display:none}.hb{display:none}
+ .les{padding:8px 8px 20px;border-radius:22px}.les>:not(.yt){margin-left:8px;margin-right:8px}.yt{border-radius:14px}.yt .play{width:62px;height:62px}
+ .acts{flex-direction:column;align-items:stretch}.dn,.nx{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><a class="logo" href="/ai"><svg viewBox="0 0 20 18" aria-hidden="true"><path d="M10 0 20 18H0z"/></svg>Forge Future</a><a class="hb" href="/ai">Консультація</a></header>
+<header><a class="logo" href="/ai"><svg viewBox="0 0 20 18" aria-hidden="true"><path d="M10 0 20 18H0z"/></svg>Forge Future</a>
+<div class="hp"><div class="hpr"><span>Пройдено <b class="prt">0 з 14</b></span><i><b class="prb"></b></i></div><a class="hb" href="/ai">Консультація</a></div></header>
 <main class="wrap">
 <section class="hero">
- <div class="kick"><span>Безкоштовний курс</span><span>Розбір + 13 уроків · 51 хв</span></div>
- <h1>Claude, який знає ваш бізнес. Налаштуйте за один вечір</h1>
- <p class="lead">Покроково, на живому бізнесі: студія йоги й медитації. Без програміста і без жодного рядка коду. Наприкінці Claude стоїть на вашому компʼютері, знає ваш бізнес і відповідає як експерт.</p>
- <a class="btn" href="#u0">Почати з розбору <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
- <div class="facts">
-  <div><b>9 хвилин</b><span>інтервʼю з власницею. З нього Claude сам зібрав паспорт бізнесу</span></div>
-  <div><b>1 сесія</b><span>і Claude вже пропонує план запуску студії з пріоритетами</span></div>
-  <div><b>0 рядків коду</b><span>усе голосом і кнопками в налаштуваннях</span></div>
+ <div>
+  <div class="meta"><span class="fr">Безкоштовно</span><span>14 відео</span><span>51 хвилин</span><span>Без коду</span></div>
+  <h1>Claude, який знає ваш бізнес. За один вечір</h1>
+  <p class="lead">Покроково, на живому бізнесі: студія йоги й медитації моєї дружини. Дивитесь урок і одразу повторюєте у себе. Наприкінці Claude стоїть на вашому компʼютері, знає ваш бізнес і відповідає як експерт.</p>
+  <div class="hcta"><a class="btn" id="goBtn" href="#klas" data-start data-n="0">Почати курс <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="gh" href="#gotovo">Чекліст готовності</a></div>
  </div>
+ <button class="hv" type="button" data-start aria-label="Дивитися розбір"><img src="/ai/baza/thumbs/L00.jpg" alt="Розбір бізнесу Альони" width="1280" height="720"><span class="st"><span style="--c:#ff9f5a"></span><span style="--c:#7c8cff"></span><span style="--c:#4ade80"></span><span style="--c:#ffb547"></span><span style="--c:#38bdf8"></span></span><span class="play"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><span>Почніть з розбору<small>8:39 · спершу бізнес, потім програма</small></span></span></button>
 </section>
-<section class="case">
- <h2>Чому на чужому бізнесі</h2>
- <p>Налаштування без контексту нічого не дає: Claude стоїть, а що з ним робити, незрозуміло. Тому я налаштовував Claude для своєї дружини Альони. У неї нова студія йоги, медитації і психосоматики. Ви бачите все як є: її задачі і її Instagram. Що Claude зробив сам і де я його поправив.</p>
- <p>Дивіться урок і одразу повторюйте на своєму компʼютері. Під кожним уроком є короткий список, що зробити.</p>
+<section class="res">
+ <div><h2>Що буде у вас наприкінці</h2><p>Чотири речі, з якими Claude перестає бути чатом і стає помічником, що знає ваш бізнес.</p></div>
+ <ul><li style="--c:#7c8cff"><i></i><b>Claude на компʼютері і в Chrome</b><span>Сам відкриває сайти, Instagram і сервіси, як людина.</span></li><li style="--c:#4ade80"><i></i><b>Памʼять вашого бізнесу</b><span>Папка з усім про бізнес. Claude не забуває між розмовами.</span></li><li style="--c:#ffb547"><i></i><b>Паспорт бізнесу</b><span>Хто ви, що продаєте, кому і що зараз важливо. З одного інтервʼю.</span></li><li style="--c:#ff6b81"><i></i><b>Інструкція «експерт»</b><span>Відповідає конкретно, кроками, без лестощів і води.</span></li></ul>
 </section>
-<article class="les" id="u0">
- <div class="lh"><span class="num">Розбір</span><div><h3>Розбір: бізнес Альони</h3><span class="dur">8:39</span></div></div>
- <button class="yt" data-id="_JUUQsr49E4" aria-label="Дивитися: Розбір"><img src="/ai/baza/thumbs/L00.jpg" alt="Розбір" loading="lazy" width="1280" height="720"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
- <div class="lb"><p>Починаємо не з програми, а з бізнесу. Іван розпитує Альону про її студію йоги й медитації. За 9 хвилин маємо список задач для ШІ: соцмережі, онлайн-запис, питання клієнтів, анкета, CRM, сайт, реклама.</p><div class="todo"><b>Зробіть самі</b><ul><li>Запишіть таке саме інтервʼю про свій бізнес на телефон</li><li>Випишіть 3–5 задач, які забирають ваш час</li></ul></div></div>
-</article><article class="les" id="u1">
- <div class="lh"><span class="num">01</span><div><h3>Встановлюємо Claude на Mac</h3><span class="dur">3:32</span></div></div>
- <button class="yt" data-id="VLQtFQrW9kU" aria-label="Дивитися: Урок 1"><img src="/ai/baza/thumbs/L01.jpg" alt="Урок 1" loading="lazy" width="1280" height="720"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
- <div class="lb"><p>Ставимо Claude на Mac. Завантажуємо застосунок, перевіряємо версію macOS, переносимо Claude у Програми, закріплюємо в Dock і входимо в акаунт.</p><div class="todo"><b>Зробіть самі</b><ul><li>Перевірте: Apple → Про цей Mac, потрібна macOS 13 або новіша</li><li>claude.com → Download desktop app</li><li>Перетягніть Claude у Програми, закріпіть у Dock і увійдіть з пошти власника бізнесу</li></ul></div></div>
-</article><article class="les" id="u2">
- <div class="lh"><span class="num">02</span><div><h3>План, Chrome і підписка Pro</h3><span class="dur">3:35</span></div></div>
- <button class="yt" data-id="S5AyEgoTQW8" aria-label="Дивитися: Урок 2"><img src="/ai/baza/thumbs/L02.jpg" alt="Урок 2" loading="lazy" width="1280" height="720"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
- <div class="lb"><p>Обираємо план, коротко знайомимо Claude з собою, ставимо розширення для Chrome і оформлюємо Pro. Після цього Claude працює і в браузері, і на компʼютері.</p><div class="todo"><b>Зробіть самі</b><ul><li>Поставте Claude у Chrome з магазину розширень</li><li>Оформіть Pro: без нього Claude у Chrome і Claude Code не працюють</li><li>Авторизуйте Claude у Chrome і відкрийте застосунок</li></ul></div></div>
-</article><article class="les" id="u3">
- <div class="lh"><span class="num">03</span><div><h3>Чати чи Claude Code</h3><span class="dur">3:20</span></div></div>
- <button class="yt" data-id="mQJZC2SyFzY" aria-label="Дивитися: Урок 3"><img src="/ai/baza/thumbs/L03.jpg" alt="Урок 3" loading="lazy" width="1280" height="720"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
- <div class="lb"><p>Чати лишаємо для простих питань. Роботу бізнесу переносимо в Claude Code: там уся памʼять в одній папці. А керувати сесіями можна з телефона.</p><div class="todo"><b>Зробіть самі</b><ul><li>Знайдіть вкладку Code: тут працюємо далі</li><li>Поставте застосунок Claude на телефон</li></ul></div></div>
-</article><article class="les" id="u4">
- <div class="lh"><span class="num">04</span><div><h3>Робоча папка і GitHub</h3><span class="dur">3:35</span></div></div>
- <button class="yt" data-id="ZJvUPqvLsVY" aria-label="Дивитися: Урок 4"><img src="/ai/baza/thumbs/L04.jpg" alt="Урок 4" loading="lazy" width="1280" height="720"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
- <div class="lb"><p>Створюємо місце, де Claude зберігає все про ваш бізнес. Підключаємо безкоштовний GitHub і робимо приватний репозиторій. Тепер кожна нова сесія і кожна людина з команди бачать той самий контекст.</p><div class="todo"><b>Зробіть самі</b><ul><li>Зареєструйтесь у GitHub через ту саму пошту</li><li>Дозвольте Claude доступ (Approve &amp; Install)</li><li>Створіть приватний репозиторій з назвою бізнесу й оберіть його в Claude</li></ul></div></div>
-</article><article class="les" id="u5">
- <div class="lh"><span class="num">05</span><div><h3>Перша задача голосом</h3><span class="dur">2:35</span></div></div>
- <button class="yt" data-id="myBmwpN8krI" aria-label="Дивитися: Урок 5"><img src="/ai/baza/thumbs/L05.jpg" alt="Урок 5" loading="lazy" width="1280" height="720"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
- <div class="lb"><p>Перша справжня задача. Диктуємо голосом, хто ми і що зробити, додаємо відео інтервʼю. Claude починає збирати паспорт бізнесу.</p><div class="todo"><b>Зробіть самі</b><ul><li>Надиктуйте: хто ви, що за бізнес і що треба зробити</li><li>Додайте відео інтервʼю. Великий файл: режим «Локально»</li></ul></div></div>
-</article><article class="les" id="u6">
- <div class="lh"><span class="num">06</span><div><h3>Друга задача: Claude відкриває Instagram</h3><span class="dur">2:46</span></div></div>
- <button class="yt" data-id="8lhJIDB5E4Y" aria-label="Дивитися: Урок 6"><img src="/ai/baza/thumbs/L06.jpg" alt="Урок 6" loading="lazy" width="1280" height="720"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
- <div class="lb"><p>Поки перша сесія працює, відкриваємо другу. Claude сам відкриває Instagram студії в Chrome. Входимо самі, пароль у чат не даємо.</p><div class="todo"><b>Зробіть самі</b><ul><li>Відкрийте нову сесію і назвіть її зрозуміло</li><li>Попросіть Claude вивчити ваш Instagram або сайт через Chrome</li></ul></div></div>
-</article><article class="les" id="u7">
- <div class="lh"><span class="num">07</span><div><h3>Поправляємо Claude на ходу</h3><span class="dur">2:26</span></div></div>
- <button class="yt" data-id="uRF37AxV9ko" aria-label="Дивитися: Урок 7"><img src="/ai/baza/thumbs/L07.jpg" alt="Урок 7" loading="lazy" width="1280" height="720"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
- <div class="lb"><p>Claude пішов не туди? Зупиняємо і поправляємо голосом. Далі він читає кожен пост і сторіс, а все зібране лягає в репозиторій.</p><div class="todo"><b>Зробіть самі</b><ul><li>Робить не те: зупиніть і поправте голосом</li><li>Поки Claude працює, закрийте зайві вкладки</li></ul></div></div>
-</article><article class="les" id="u8">
- <div class="lh"><span class="num">08</span><div><h3>Інструкція-експерт, памʼять і доступи</h3><span class="dur">3:10</span></div></div>
- <button class="yt" data-id="AQh_C9dtnuM" aria-label="Дивитися: Урок 8"><img src="/ai/baza/thumbs/L08.jpg" alt="Урок 8" loading="lazy" width="1280" height="720"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
- <div class="lb"><p>Одна інструкція в налаштуваннях, і Claude відповідає як експерт у вашій темі. Конкретно, крок за кроком, без лестощів. Плюс памʼять і доступ до компʼютера та Chrome.</p><div class="todo"><b>Зробіть самі</b><ul><li>Скопіюйте інструкцію нижче</li><li>Налаштування → Ваш Claude → Інструкції → вставити → Зберегти</li><li>Памʼять і доступи: увімкніть усе</li></ul></div><div class="instr"><div class="ih"><b>Інструкція для Claude</b><button class="copy" data-copy="instr">Скопіювати</button></div><pre id="instr">&lt;instructions&gt;
+<section class="klas" id="klas">
+ <div class="kh"><div><h2>Уроки</h2><p>5 модулів. Обирайте урок у списку і позначайте пройдені: прогрес зберігається в цьому браузері.</p></div></div>
+ <div class="kg">
+  <div class="stage" id="stage"><article class="les" id="u0" data-n="0" style="--c:#ff9f5a">
+ <button class="yt" type="button" data-id="_JUUQsr49E4" aria-label="Дивитися: Розбір"><img src="/ai/baza/thumbs/L00.jpg" alt="Розбір" loading="lazy" width="1280" height="720"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+ <div class="lm"><span class="tag">Бізнес спершу</span><span>Розбір · 8:39</span></div>
+ <h3>Розбір: бізнес Альони</h3>
+ <p class="wh">Починаємо не з програми, а з бізнесу. Іван розпитує Альону про її студію йоги й медитації. За 9 хвилин маємо список задач для ШІ: соцмережі, онлайн-запис, питання клієнтів, анкета, CRM, сайт, реклама.</p>
+ <div class="todo"><b>Зробіть самі</b><ul><li>Запишіть таке саме інтервʼю про свій бізнес на телефон</li><li>Випишіть 3–5 задач, які забирають ваш час</li></ul></div>
+ <div class="acts"><button class="dn" type="button" data-n="0"><i></i><span>Позначити пройденим</span></button><button class="nx" type="button" data-go="1">Далі: урок 1<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</article><article class="les" id="u1" data-n="1" style="--c:#7c8cff" hidden>
+ <button class="yt" type="button" data-id="VLQtFQrW9kU" aria-label="Дивитися: Урок 1"><img src="/ai/baza/thumbs/L01.jpg" alt="Урок 1" loading="lazy" width="1280" height="720"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+ <div class="lm"><span class="tag">Встановлення</span><span>Урок 1 · 3:32</span></div>
+ <h3>Встановлюємо Claude на Mac</h3>
+ <p class="wh">Ставимо Claude на Mac. Завантажуємо застосунок, перевіряємо версію macOS, переносимо Claude у Програми, закріплюємо в Dock і входимо в акаунт.</p>
+ <div class="todo"><b>Зробіть самі</b><ul><li>Перевірте: Apple → Про цей Mac, потрібна macOS 13 або новіша</li><li>claude.com → Download desktop app</li><li>Перетягніть Claude у Програми, закріпіть у Dock і увійдіть з пошти власника бізнесу</li></ul></div>
+ <div class="acts"><button class="dn" type="button" data-n="1"><i></i><span>Позначити пройденим</span></button><button class="nx" type="button" data-go="2">Далі: урок 2<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</article><article class="les" id="u2" data-n="2" style="--c:#7c8cff" hidden>
+ <button class="yt" type="button" data-id="S5AyEgoTQW8" aria-label="Дивитися: Урок 2"><img src="/ai/baza/thumbs/L02.jpg" alt="Урок 2" loading="lazy" width="1280" height="720"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+ <div class="lm"><span class="tag">Встановлення</span><span>Урок 2 · 3:35</span></div>
+ <h3>План, Chrome і підписка Pro</h3>
+ <p class="wh">Обираємо план, коротко знайомимо Claude з собою, ставимо розширення для Chrome і оформлюємо Pro. Після цього Claude працює і в браузері, і на компʼютері.</p>
+ <div class="todo"><b>Зробіть самі</b><ul><li>Поставте Claude у Chrome з магазину розширень</li><li>Оформіть Pro: без нього Claude у Chrome і Claude Code не працюють</li><li>Авторизуйте Claude у Chrome і відкрийте застосунок</li></ul></div>
+ <div class="acts"><button class="dn" type="button" data-n="2"><i></i><span>Позначити пройденим</span></button><button class="nx" type="button" data-go="3">Далі: урок 3<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</article><article class="les" id="u3" data-n="3" style="--c:#7c8cff" hidden>
+ <button class="yt" type="button" data-id="mQJZC2SyFzY" aria-label="Дивитися: Урок 3"><img src="/ai/baza/thumbs/L03.jpg" alt="Урок 3" loading="lazy" width="1280" height="720"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+ <div class="lm"><span class="tag">Встановлення</span><span>Урок 3 · 3:20</span></div>
+ <h3>Чати чи Claude Code</h3>
+ <p class="wh">Чати лишаємо для простих питань. Роботу бізнесу переносимо в Claude Code: там уся памʼять в одній папці. А керувати сесіями можна з телефона.</p>
+ <div class="todo"><b>Зробіть самі</b><ul><li>Знайдіть вкладку Code: тут працюємо далі</li><li>Поставте застосунок Claude на телефон</li></ul></div>
+ <div class="acts"><button class="dn" type="button" data-n="3"><i></i><span>Позначити пройденим</span></button><button class="nx" type="button" data-go="4">Далі: урок 4<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</article><article class="les" id="u4" data-n="4" style="--c:#7c8cff" hidden>
+ <button class="yt" type="button" data-id="ZJvUPqvLsVY" aria-label="Дивитися: Урок 4"><img src="/ai/baza/thumbs/L04.jpg" alt="Урок 4" loading="lazy" width="1280" height="720"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+ <div class="lm"><span class="tag">Встановлення</span><span>Урок 4 · 3:35</span></div>
+ <h3>Робоча папка і GitHub</h3>
+ <p class="wh">Створюємо місце, де Claude зберігає все про ваш бізнес. Підключаємо безкоштовний GitHub і робимо приватний репозиторій. Тепер кожна нова сесія і кожна людина з команди бачать той самий контекст.</p>
+ <div class="todo"><b>Зробіть самі</b><ul><li>Зареєструйтесь у GitHub через ту саму пошту</li><li>Дозвольте Claude доступ (Approve &amp; Install)</li><li>Створіть приватний репозиторій з назвою бізнесу й оберіть його в Claude</li></ul></div>
+ <div class="acts"><button class="dn" type="button" data-n="4"><i></i><span>Позначити пройденим</span></button><button class="nx" type="button" data-go="5">Далі: урок 5<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</article><article class="les" id="u5" data-n="5" style="--c:#4ade80" hidden>
+ <button class="yt" type="button" data-id="myBmwpN8krI" aria-label="Дивитися: Урок 5"><img src="/ai/baza/thumbs/L05.jpg" alt="Урок 5" loading="lazy" width="1280" height="720"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+ <div class="lm"><span class="tag">Перші задачі</span><span>Урок 5 · 2:35</span></div>
+ <h3>Перша задача голосом</h3>
+ <p class="wh">Перша справжня задача. Диктуємо голосом, хто ми і що зробити, додаємо відео інтервʼю. Claude починає збирати паспорт бізнесу.</p>
+ <div class="todo"><b>Зробіть самі</b><ul><li>Надиктуйте: хто ви, що за бізнес і що треба зробити</li><li>Додайте відео інтервʼю. Великий файл: режим «Локально»</li></ul></div>
+ <div class="acts"><button class="dn" type="button" data-n="5"><i></i><span>Позначити пройденим</span></button><button class="nx" type="button" data-go="6">Далі: урок 6<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</article><article class="les" id="u6" data-n="6" style="--c:#4ade80" hidden>
+ <button class="yt" type="button" data-id="8lhJIDB5E4Y" aria-label="Дивитися: Урок 6"><img src="/ai/baza/thumbs/L06.jpg" alt="Урок 6" loading="lazy" width="1280" height="720"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+ <div class="lm"><span class="tag">Перші задачі</span><span>Урок 6 · 2:46</span></div>
+ <h3>Друга задача: Claude відкриває Instagram</h3>
+ <p class="wh">Поки перша сесія працює, відкриваємо другу. Claude сам відкриває Instagram студії в Chrome. Входимо самі, пароль у чат не даємо.</p>
+ <div class="todo"><b>Зробіть самі</b><ul><li>Відкрийте нову сесію і назвіть її зрозуміло</li><li>Попросіть Claude вивчити ваш Instagram або сайт через Chrome</li></ul></div>
+ <div class="acts"><button class="dn" type="button" data-n="6"><i></i><span>Позначити пройденим</span></button><button class="nx" type="button" data-go="7">Далі: урок 7<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</article><article class="les" id="u7" data-n="7" style="--c:#4ade80" hidden>
+ <button class="yt" type="button" data-id="uRF37AxV9ko" aria-label="Дивитися: Урок 7"><img src="/ai/baza/thumbs/L07.jpg" alt="Урок 7" loading="lazy" width="1280" height="720"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+ <div class="lm"><span class="tag">Перші задачі</span><span>Урок 7 · 2:26</span></div>
+ <h3>Поправляємо Claude на ходу</h3>
+ <p class="wh">Claude пішов не туди? Зупиняємо і поправляємо голосом. Далі він читає кожен пост і сторіс, а все зібране лягає в репозиторій.</p>
+ <div class="todo"><b>Зробіть самі</b><ul><li>Робить не те: зупиніть і поправте голосом</li><li>Поки Claude працює, закрийте зайві вкладки</li></ul></div>
+ <div class="acts"><button class="dn" type="button" data-n="7"><i></i><span>Позначити пройденим</span></button><button class="nx" type="button" data-go="8">Далі: урок 8<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</article><article class="les" id="u8" data-n="8" style="--c:#ffb547" hidden>
+ <button class="yt" type="button" data-id="AQh_C9dtnuM" aria-label="Дивитися: Урок 8"><img src="/ai/baza/thumbs/L08.jpg" alt="Урок 8" loading="lazy" width="1280" height="720"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+ <div class="lm"><span class="tag">Експерт і результат</span><span>Урок 8 · 3:10</span></div>
+ <h3>Інструкція-експерт, памʼять і доступи</h3>
+ <p class="wh">Одна інструкція в налаштуваннях, і Claude відповідає як експерт у вашій темі. Конкретно, крок за кроком, без лестощів. Плюс памʼять і доступ до компʼютера та Chrome.</p>
+ <div class="todo"><b>Зробіть самі</b><ul><li>Скопіюйте інструкцію нижче</li><li>Налаштування → Ваш Claude → Інструкції → вставити → Зберегти</li><li>Памʼять і доступи: увімкніть усе</li></ul></div><div class="instr"><div class="ih"><b>Інструкція для Claude</b><button class="copy" type="button" data-copy="instr">Скопіювати</button></div><pre id="instr">&lt;instructions&gt;
 - ALWAYS follow &lt;answering_rules&gt; and &lt;self_reflection&gt;
 
 &lt;self_reflection&gt;
@@ -155,57 +233,90 @@ I&#x27;ll answer as world-famous &lt;role&gt; PhD &lt;detailed topic&gt; with &l
 
 &lt;Step-by-step answer with CONCRETE details and key context, formatted for deep reading&gt;
 &lt;/example&gt;
-&lt;/instructions&gt;</pre></div></div>
-</article><article class="les" id="u9">
- <div class="lh"><span class="num">09</span><div><h3>Паспорт бізнесу і пріоритети</h3><span class="dur">4:30</span></div></div>
+&lt;/instructions&gt;</pre></div>
+ <div class="acts"><button class="dn" type="button" data-n="8"><i></i><span>Позначити пройденим</span></button><button class="nx" type="button" data-go="9">Далі: урок 9<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</article><article class="les" id="u9" data-n="9" style="--c:#ffb547" hidden>
  <div class="yt soon"><img src="/ai/baza/thumbs/L09.jpg" alt="Урок 9" loading="lazy" width="1280" height="720"><span class="badge">Відео зʼявиться завтра</span></div>
- <div class="lb"><p>Перший результат. З 9 хвилин інтервʼю Claude зробив паспорт бізнесу і список задач з пріоритетами. Пріоритети правимо голосом прямо в документі.</p><div class="todo"><b>Зробіть самі</b><ul><li>Прочитайте паспорт свого бізнесу</li><li>Поправте пріоритети голосом</li></ul></div></div>
-</article><article class="les" id="u10">
- <div class="lh"><span class="num">10</span><div><h3>Instagram і окрема сесія під анкету</h3><span class="dur">3:49</span></div></div>
+ <div class="lm"><span class="tag">Експерт і результат</span><span>Урок 9 · 4:30</span></div>
+ <h3>Паспорт бізнесу і пріоритети</h3>
+ <p class="wh">Перший результат. З 9 хвилин інтервʼю Claude зробив паспорт бізнесу і список задач з пріоритетами. Пріоритети правимо голосом прямо в документі.</p>
+ <div class="todo"><b>Зробіть самі</b><ul><li>Прочитайте паспорт свого бізнесу</li><li>Поправте пріоритети голосом</li></ul></div>
+ <div class="acts"><button class="dn" type="button" data-n="9"><i></i><span>Позначити пройденим</span></button><button class="nx" type="button" data-go="10">Далі: урок 10<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</article><article class="les" id="u10" data-n="10" style="--c:#ffb547" hidden>
  <div class="yt soon"><img src="/ai/baza/thumbs/L10.jpg" alt="Урок 10" loading="lazy" width="1280" height="720"><span class="badge">Відео зʼявиться завтра</span></div>
- <div class="lb"><p>Що Claude побачив в Instagram і чого там бракує. Обʼєднуємо з паспортом. Під велику задачу, анкету клієнта, відкриваємо окрему сесію.</p><div class="todo"><b>Зробіть самі</b><ul><li>Обʼєднайте аналіз сторінки з паспортом</li><li>Одна велика задача, одна сесія</li></ul></div></div>
-</article><article class="les" id="u11">
- <div class="lh"><span class="num">11</span><div><h3>План запуску, дозволи і Remote Control</h3><span class="dur">2:36</span></div></div>
+ <div class="lm"><span class="tag">Експерт і результат</span><span>Урок 10 · 3:49</span></div>
+ <h3>Instagram і окрема сесія під анкету</h3>
+ <p class="wh">Що Claude побачив в Instagram і чого там бракує. Обʼєднуємо з паспортом. Під велику задачу, анкету клієнта, відкриваємо окрему сесію.</p>
+ <div class="todo"><b>Зробіть самі</b><ul><li>Обʼєднайте аналіз сторінки з паспортом</li><li>Одна велика задача, одна сесія</li></ul></div>
+ <div class="acts"><button class="dn" type="button" data-n="10"><i></i><span>Позначити пройденим</span></button><button class="nx" type="button" data-go="11">Далі: урок 11<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</article><article class="les" id="u11" data-n="11" style="--c:#38bdf8" hidden>
  <div class="yt soon"><img src="/ai/baza/thumbs/L11.jpg" alt="Урок 11" loading="lazy" width="1280" height="720"><span class="badge">Відео зʼявиться завтра</span></div>
- <div class="lb"><p>Claude розписав шлях клієнта і план запуску по тижнях. Потім налаштовуємо Claude Code: дозволи, щоб не питав щоразу, і Remote Control для роботи з телефона.</p><div class="todo"><b>Зробіть самі</b><ul><li>Попросіть план запуску по тижнях</li><li>Налаштування → Code: дозволи і Remote Control</li></ul></div></div>
-</article><article class="les" id="u12">
- <div class="lh"><span class="num">12</span><div><h3>Конектори і скіли</h3><span class="dur">2:45</span></div></div>
+ <div class="lm"><span class="tag">Запуск</span><span>Урок 11 · 2:36</span></div>
+ <h3>План запуску, дозволи і Remote Control</h3>
+ <p class="wh">Claude розписав шлях клієнта і план запуску по тижнях. Потім налаштовуємо Claude Code: дозволи, щоб не питав щоразу, і Remote Control для роботи з телефона.</p>
+ <div class="todo"><b>Зробіть самі</b><ul><li>Попросіть план запуску по тижнях</li><li>Налаштування → Code: дозволи і Remote Control</li></ul></div>
+ <div class="acts"><button class="dn" type="button" data-n="11"><i></i><span>Позначити пройденим</span></button><button class="nx" type="button" data-go="12">Далі: урок 12<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</article><article class="les" id="u12" data-n="12" style="--c:#38bdf8" hidden>
  <div class="yt soon"><img src="/ai/baza/thumbs/L12.jpg" alt="Урок 12" loading="lazy" width="1280" height="720"><span class="badge">Відео зʼявиться завтра</span></div>
- <div class="lb"><p>Підключаємо ваші сервіси і скіли для дизайну, маркетингу і малого бізнесу. Немає потрібного конектора, як ManyChat? Просимо Claude підключити його.</p><div class="todo"><b>Зробіть самі</b><ul><li>Підключіть сервіси, якими користуєтесь: Google Drive, Canva, Figma, Telegram</li><li>Додайте скіли: Design, Marketing, Small Business</li><li>Немає конектора: попросіть Claude підключити</li></ul></div></div>
-</article><article class="les" id="u13">
- <div class="lh"><span class="num">13</span><div><h3>Підсумок: що ми налаштували</h3><span class="dur">3:18</span></div></div>
+ <div class="lm"><span class="tag">Запуск</span><span>Урок 12 · 2:45</span></div>
+ <h3>Конектори і скіли</h3>
+ <p class="wh">Підключаємо ваші сервіси і скіли для дизайну, маркетингу і малого бізнесу. Немає потрібного конектора, як ManyChat? Просимо Claude підключити його.</p>
+ <div class="todo"><b>Зробіть самі</b><ul><li>Підключіть сервіси, якими користуєтесь: Google Drive, Canva, Figma, Telegram</li><li>Додайте скіли: Design, Marketing, Small Business</li><li>Немає конектора: попросіть Claude підключити</li></ul></div>
+ <div class="acts"><button class="dn" type="button" data-n="12"><i></i><span>Позначити пройденим</span></button><button class="nx" type="button" data-go="13">Далі: урок 13<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</article><article class="les" id="u13" data-n="13" style="--c:#38bdf8" hidden>
  <div class="yt soon"><img src="/ai/baza/thumbs/L13.jpg" alt="Урок 13" loading="lazy" width="1280" height="720"><span class="badge">Відео зʼявиться завтра</span></div>
- <div class="lb"><p>Підсумок: що вже налаштовано і як це працює разом. Claude знає ваш бізнес і працює як асистент. Наступний крок: навчити його робити конкретну задачу вашого бізнесу.</p><div class="todo"><b>Зробіть самі</b><ul><li>Пройдіться по чеклісту нижче</li><li>Приходьте на консультацію: одну задачу віддамо ШІ разом</li></ul></div></div>
-</article>
+ <div class="lm"><span class="tag">Запуск</span><span>Урок 13 · 3:18</span></div>
+ <h3>Підсумок: що ми налаштували</h3>
+ <p class="wh">Підсумок: що вже налаштовано і як це працює разом. Claude знає ваш бізнес і працює як асистент. Наступний крок: навчити його робити конкретну задачу вашого бізнесу.</p>
+ <div class="todo"><b>Зробіть самі</b><ul><li>Пройдіться по чеклісту нижче</li><li>Приходьте на консультацію: одну задачу віддамо ШІ разом</li></ul></div>
+ <div class="acts"><button class="dn" type="button" data-n="13"><i></i><span>Позначити пройденим</span></button><a class="nx" href="#gotovo">До чекліста готовності<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</article></div>
+  <nav class="pl" aria-label="Уроки курсу"><div class="md" style="--c:#ff9f5a"><div class="mh"><span class="mn">Модуль 1</span><b>Бізнес спершу</b><small>1 урок · 9 хв</small></div><ul><li><button class="pi" type="button" data-n="0"><span class="pt"><img src="/ai/baza/thumbs/L00.jpg" alt="" loading="lazy" width="1280" height="720"><i class="ck"></i></span><span class="px"><b>Розбір</b><span>Розбір: бізнес Альони</span><small>8:39</small></span></button></li></ul></div><div class="md" style="--c:#7c8cff"><div class="mh"><span class="mn">Модуль 2</span><b>Встановлення</b><small>4 уроки · 14 хв</small></div><ul><li><button class="pi" type="button" data-n="1"><span class="pt"><img src="/ai/baza/thumbs/L01.jpg" alt="" loading="lazy" width="1280" height="720"><i class="ck"></i></span><span class="px"><b>01</b><span>Встановлюємо Claude на Mac</span><small>3:32</small></span></button></li><li><button class="pi" type="button" data-n="2"><span class="pt"><img src="/ai/baza/thumbs/L02.jpg" alt="" loading="lazy" width="1280" height="720"><i class="ck"></i></span><span class="px"><b>02</b><span>План, Chrome і підписка Pro</span><small>3:35</small></span></button></li><li><button class="pi" type="button" data-n="3"><span class="pt"><img src="/ai/baza/thumbs/L03.jpg" alt="" loading="lazy" width="1280" height="720"><i class="ck"></i></span><span class="px"><b>03</b><span>Чати чи Claude Code</span><small>3:20</small></span></button></li><li><button class="pi" type="button" data-n="4"><span class="pt"><img src="/ai/baza/thumbs/L04.jpg" alt="" loading="lazy" width="1280" height="720"><i class="ck"></i></span><span class="px"><b>04</b><span>Робоча папка і GitHub</span><small>3:35</small></span></button></li></ul></div><div class="md" style="--c:#4ade80"><div class="mh"><span class="mn">Модуль 3</span><b>Перші задачі</b><small>3 уроки · 8 хв</small></div><ul><li><button class="pi" type="button" data-n="5"><span class="pt"><img src="/ai/baza/thumbs/L05.jpg" alt="" loading="lazy" width="1280" height="720"><i class="ck"></i></span><span class="px"><b>05</b><span>Перша задача голосом</span><small>2:35</small></span></button></li><li><button class="pi" type="button" data-n="6"><span class="pt"><img src="/ai/baza/thumbs/L06.jpg" alt="" loading="lazy" width="1280" height="720"><i class="ck"></i></span><span class="px"><b>06</b><span>Друга задача: Claude відкриває Instagram</span><small>2:46</small></span></button></li><li><button class="pi" type="button" data-n="7"><span class="pt"><img src="/ai/baza/thumbs/L07.jpg" alt="" loading="lazy" width="1280" height="720"><i class="ck"></i></span><span class="px"><b>07</b><span>Поправляємо Claude на ходу</span><small>2:26</small></span></button></li></ul></div><div class="md" style="--c:#ffb547"><div class="mh"><span class="mn">Модуль 4</span><b>Експерт і результат</b><small>3 уроки · 11 хв</small></div><ul><li><button class="pi" type="button" data-n="8"><span class="pt"><img src="/ai/baza/thumbs/L08.jpg" alt="" loading="lazy" width="1280" height="720"><i class="ck"></i></span><span class="px"><b>08</b><span>Інструкція-експерт, памʼять і доступи</span><small>3:10</small></span></button></li><li><button class="pi" type="button" data-n="9"><span class="pt"><img src="/ai/baza/thumbs/L09.jpg" alt="" loading="lazy" width="1280" height="720"><i class="ck"></i></span><span class="px"><b>09</b><span>Паспорт бізнесу і пріоритети</span><small>4:30<em class="sn">скоро</em></small></span></button></li><li><button class="pi" type="button" data-n="10"><span class="pt"><img src="/ai/baza/thumbs/L10.jpg" alt="" loading="lazy" width="1280" height="720"><i class="ck"></i></span><span class="px"><b>10</b><span>Instagram і окрема сесія під анкету</span><small>3:49<em class="sn">скоро</em></small></span></button></li></ul></div><div class="md" style="--c:#38bdf8"><div class="mh"><span class="mn">Модуль 5</span><b>Запуск</b><small>3 уроки · 9 хв</small></div><ul><li><button class="pi" type="button" data-n="11"><span class="pt"><img src="/ai/baza/thumbs/L11.jpg" alt="" loading="lazy" width="1280" height="720"><i class="ck"></i></span><span class="px"><b>11</b><span>План запуску, дозволи і Remote Control</span><small>2:36<em class="sn">скоро</em></small></span></button></li><li><button class="pi" type="button" data-n="12"><span class="pt"><img src="/ai/baza/thumbs/L12.jpg" alt="" loading="lazy" width="1280" height="720"><i class="ck"></i></span><span class="px"><b>12</b><span>Конектори і скіли</span><small>2:45<em class="sn">скоро</em></small></span></button></li><li><button class="pi" type="button" data-n="13"><span class="pt"><img src="/ai/baza/thumbs/L13.jpg" alt="" loading="lazy" width="1280" height="720"><i class="ck"></i></span><span class="px"><b>13</b><span>Підсумок: що ми налаштували</span><small>3:18<em class="sn">скоро</em></small></span></button></li></ul></div></nav>
+ </div>
+</section>
 <section class="ready" id="gotovo">
- <h2>Готові до консультації?</h2>
- <p class="ps" style="margin-top:14px">Чотири галочки. Тоді зустріч не йде на паролі й встановлення. Одразу віддаємо ШІ задачу вашого бізнесу.</p>
+ <div><h2>Готові до консультації?</h2><p>Чотири галочки, і зустріч не йде на паролі й встановлення. Одразу віддаємо ШІ задачу вашого бізнесу.</p>
+ <p>Усі чотири є? Напишіть мені в Telegram одне слово: <b>«готово»</b>.</p>
+ <a class="btn" href="https://t.me/IvanPervoy?text=%D0%93%D0%BE%D1%82%D0%BE%D0%B2%D0%BE" target="_blank" rel="noopener">Написати «готово» <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
  <ul>
   <li><label><input type="checkbox">Claude Pro і Claude на компʼютері</label></li>
   <li><label><input type="checkbox">Claude у Chrome</label></li>
   <li><label><input type="checkbox">Папка бізнесу в GitHub підключена до Claude</label></li>
   <li><label><input type="checkbox">Паспорт бізнесу й інструкція «експерт» налаштовані</label></li>
  </ul>
- <p class="ps" style="margin-top:22px">Усі чотири є? Напишіть мені в Telegram одне слово: <b>«готово»</b>. Домовимося про зустріч і візьмемо вашу першу задачу.</p>
- <p style="margin-top:18px"><a class="btn" href="https://t.me/IvanPervoy?text=%D0%93%D0%BE%D1%82%D0%BE%D0%B2%D0%BE" target="_blank" rel="noopener">Написати «готово» <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
 </section>
 <section class="cta">
- <h2>Далі робимо одну задачу вашого бізнесу. Разом</h2>
- <p>На консультації беремо задачу, яка забирає ваш час, і навчаємо Claude робити її за вас. Ціна відповідає цінності, яку ви отримали: платите після зустрічі, зазвичай від $300.</p>
- <a class="btn" href="/ai">Записатися на консультацію <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
- <p class="ps">P. S. Розбір і тринадцять коротких уроків, і Claude знає ваш бізнес. Застрягли на якомусь кроці? Напишіть мені в <a href="https://t.me/IvanPervoy" target="_blank" rel="noopener">Telegram</a>.</p>
+ <div><h2>Далі робимо одну задачу вашого бізнесу. Разом</h2>
+ <p>На консультації беремо задачу, яка забирає ваш час, і навчаємо Claude робити її за вас.</p></div>
+ <div class="pr"><p class="k">Консультація</p><p class="v">від $300</p><p>Ціна відповідає цінності, яку ви отримали. Платите після зустрічі.</p><a class="btn" href="/ai">Записатися <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </section>
+<p class="ps">P. S. Розбір і тринадцять коротких уроків, і Claude знає ваш бізнес. Застрягли на якомусь кроці? Напишіть мені в <a href="https://t.me/IvanPervoy" target="_blank" rel="noopener">Telegram</a>.</p>
 </main>
 <footer>Forge Future · Іван Первой</footer>
 <script>
-document.querySelectorAll('.yt[data-id]').forEach(b=>b.addEventListener('click',()=>{
- const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0&modestbranding=1';
- f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='Урок';b.replaceChildren(f);b.style.cursor='default'}));
-document.querySelectorAll('.yt[data-src]').forEach(b=>b.addEventListener('click',()=>{
- const d=document.createElement('div');d.className='yt';const v=document.createElement('video');v.src=b.dataset.src;v.controls=true;v.autoplay=true;v.playsInline=true;
- v.preload='auto';v.poster=b.querySelector('img').src;v.style.cssText='position:absolute;inset:0;width:100%;height:100%;background:#000';d.appendChild(v);b.replaceWith(d);v.play().catch(()=>{})}));
-document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
- navigator.clipboard.writeText(document.getElementById(b.dataset.copy).innerText).then(()=>{b.textContent='Скопійовано';setTimeout(()=>b.textContent='Скопіювати',1800)})}));
-document.querySelectorAll('.ready input').forEach((c,i)=>{c.checked=localStorage.getItem('baza'+i)==='1';c.addEventListener('change',()=>localStorage.setItem('baza'+i,c.checked?'1':'0'))});
+const P=[...document.querySelectorAll('.les')],I=[...document.querySelectorAll('.pi')],N=P.length,ST=document.getElementById('stage');
+const wide=()=>matchMedia('(min-width:981px)').matches;
+let done=[];try{done=JSON.parse(localStorage.getItem('bazaDone')||'[]')}catch(e){}
+const save=()=>localStorage.setItem('bazaDone',JSON.stringify(done));
+const html0=new Map(P.map(p=>[p,p.querySelector('.yt').outerHTML]));
+const bindYt=p=>{const b=p.querySelector('.yt[data-id]');if(!b)return;b.onclick=()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0&modestbranding=1';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='Урок';b.replaceChildren(f);b.style.cursor='default';b.onclick=null}};
+const upd=()=>{I.forEach(i=>i.classList.toggle('ok',done.includes(i.dataset.n)));
+ document.querySelectorAll('.dn').forEach(b=>{const on=done.includes(b.dataset.n);b.classList.toggle('on',on);b.querySelector('span').textContent=on?'Пройдено':'Позначити пройденим'});
+ const k=P.filter(p=>done.includes(p.dataset.n)).length,pc=Math.round(k/N*100);document.querySelectorAll('.prb').forEach(x=>x.style.width=pc+'%');document.querySelectorAll('.prt').forEach(x=>x.textContent=k+' з '+N);
+ const first=P.find(p=>!done.includes(p.dataset.n)),go=document.getElementById('goBtn');
+ if(k===0){go.firstChild.textContent='Почати курс ';go.dataset.n=P[0].dataset.n}else if(first){go.firstChild.textContent='Продовжити: '+(first.dataset.n==='0'?'розбір':'урок '+first.dataset.n)+' ';go.dataset.n=first.dataset.n}else{go.firstChild.textContent='Курс пройдено. До чекліста ';go.dataset.n='gotovo';go.href='#gotovo'}};
+const show=(n,scroll)=>{n=String(n);P.forEach(p=>{const on=p.dataset.n===n;if(!on&&!p.hidden&&p.querySelector('.yt iframe')){p.querySelector('.yt').outerHTML=html0.get(p);bindYt(p)}p.hidden=!on});
+ I.forEach(i=>i.classList.toggle('on',i.dataset.n===n));history.replaceState(null,'','#u'+n);
+ const a=I.find(i=>i.dataset.n===n);if(a&&wide()){const pl=a.closest('.pl'),r=a.getBoundingClientRect(),q=pl.getBoundingClientRect();if(r.top<q.top||r.bottom>q.bottom)pl.scrollTop+=r.top-q.top-80}
+ if(scroll)ST.scrollIntoView({behavior:'smooth',block:'start'})};
+P.forEach(bindYt);
+I.forEach(i=>i.onclick=()=>show(i.dataset.n,!wide()||ST.getBoundingClientRect().top<0));
+document.querySelectorAll('.dn').forEach(b=>b.onclick=()=>{const n=b.dataset.n;done=done.includes(n)?done.filter(x=>x!==n):[...done,n];save();upd()});
+document.querySelectorAll('.nx[data-go]').forEach(b=>b.onclick=()=>{const p=b.closest('.les').dataset.n;if(!done.includes(p)){done.push(p);save()}upd();show(b.dataset.go,true)});
+document.querySelectorAll('[data-start]').forEach(b=>b.onclick=ev=>{const n=document.getElementById('goBtn').dataset.n;if(n==='gotovo')return;ev.preventDefault();show(n,true);if(b.classList.contains('hv')){const y=document.querySelector('#u'+n+' .yt[data-id]');y&&y.click()}});
+document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(document.getElementById(b.dataset.copy).innerText).then(()=>{b.textContent='Скопійовано';setTimeout(()=>b.textContent='Скопіювати',1800)}));
+document.querySelectorAll('.ready input').forEach((c,i)=>{c.checked=localStorage.getItem('baza'+i)==='1';c.onchange=()=>localStorage.setItem('baza'+i,c.checked?'1':'0')});
+const h=location.hash.match(/^#u(\d+)$/);show(h?h[1]:P[0].dataset.n,false);if(h)setTimeout(()=>ST.scrollIntoView({block:'start'}),60);else history.replaceState(null,'',location.pathname+location.search);
+upd();
 </script>
 </body></html>
