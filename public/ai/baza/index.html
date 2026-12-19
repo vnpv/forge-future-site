@@ -44,6 +44,18 @@ header{position:sticky;top:0;z-index:30;display:flex;justify-content:space-betwe
 .hv .play small{display:block;color:#c9ccd0;font-weight:400;font-size:13px}
 .hv .st{position:absolute;z-index:2;top:16px;left:16px;display:flex;gap:6px}
 .hv .st span{width:30px;height:5px;border-radius:5px;background:var(--c)}
+.map{border-radius:26px;padding:clamp(18px,2vw,26px);background:radial-gradient(90% 70% at 100% 0,#5ee0d01a,transparent 60%),var(--s);border:1px solid #ffffff1f;box-shadow:0 40px 100px -50px #5ee0d055}
+.mph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;padding:2px 6px 14px}
+.mph b{font-family:var(--hd);font-weight:500;font-size:18px;letter-spacing:-.02em}.mph span{font-size:13.5px;color:var(--mut)}
+.map ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mp{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:14px;text-align:left;padding:13px 14px;border-radius:16px;border:1px solid #ffffff12;background:#ffffff06;cursor:pointer;transition:border-color .2s,background .2s}
+.mp:hover{border-color:color-mix(in srgb,var(--c) 60%,transparent);background:color-mix(in srgb,var(--c) 8%,transparent)}
+.mp i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;color:var(--dk);background:var(--c)}
+.mp b{display:block;font-size:15.5px;line-height:1.3}.mp small{display:block;font-size:13px;color:var(--mut);line-height:1.4;margin-top:2px}
+.mp em{font-style:normal;font-size:12.5px;color:var(--mut);white-space:nowrap}
+.mpf{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px 6px 2px;border-top:1px solid #ffffff12}
+.mpf img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.mpf span{font-size:13.5px;color:var(--mut);line-height:1.4}.mpf b{display:block;color:var(--ink);font-size:14.5px}
 .res{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:start;padding:clamp(28px,4vw,48px);border-radius:28px;background:radial-gradient(80% 120% at 0 0,#5ee0d014,transparent 60%),var(--s);border:1px solid var(--line)}
 .res p{color:var(--mut);margin-top:12px}
 .res ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -113,6 +125,7 @@ pre{margin:0;padding:16px;max-height:260px;overflow:auto;font:13px/1.5 ui-monosp
 footer{border-top:1px solid var(--line);padding:24px max(4vw,20px);color:var(--mut);font-size:14px}
 @media(max-width:980px){
  .hero,.res,.ready,.cta{grid-template-columns:minmax(0,1fr)}
+ .mp em{display:none}
  .kg{grid-template-columns:minmax(0,1fr)}.stage,.pl{position:static;max-height:none}
  .hpr i{width:64px}
 }
@@ -133,7 +146,10 @@ footer{border-top:1px solid var(--line);padding:24px max(4vw,20px);color:var(--m
   <p class="lead">Покроково, на живому бізнесі: студія йоги й медитації моєї дружини. Дивитесь урок і одразу повторюєте у себе. Наприкінці Claude стоїть на вашому компʼютері, знає ваш бізнес і відповідає як експерт.</p>
   <div class="hcta"><a class="btn" id="goBtn" href="#klas" data-start data-n="0">Почати курс <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="gh" href="#gotovo">Чекліст готовності</a></div>
  </div>
- <button class="hv" type="button" data-start aria-label="Дивитися розбір"><img src="/ai/baza/thumbs/L00.jpg" alt="Розбір бізнесу Альони" width="1280" height="720"><span class="st"><span style="--c:#ff9f5a"></span><span style="--c:#7c8cff"></span><span style="--c:#4ade80"></span><span style="--c:#ffb547"></span><span style="--c:#38bdf8"></span></span><span class="play"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><span>Почніть з розбору<small>8:39 · спершу бізнес, потім програма</small></span></span></button>
+ <div class="map"><div class="mph"><b>Програма курсу</b><span>14 відео · 51 хв</span></div>
+  <ol><li><button class="mp" type="button" data-jump="0" style="--c:#ff9f5a"><i>1</i><span><b>Бізнес спершу</b><small>Що Claude має знати про ваш бізнес</small></span><em>1 · 9 хв</em></button></li><li><button class="mp" type="button" data-jump="1" style="--c:#7c8cff"><i>2</i><span><b>Встановлення</b><small>Claude на компʼютері, у Chrome і з памʼяттю</small></span><em>4 · 14 хв</em></button></li><li><button class="mp" type="button" data-jump="5" style="--c:#4ade80"><i>3</i><span><b>Перші задачі</b><small>Даємо задачі голосом і поправляємо на ходу</small></span><em>3 · 8 хв</em></button></li><li><button class="mp" type="button" data-jump="8" style="--c:#ffb547"><i>4</i><span><b>Експерт і результат</b><small>Інструкція-експерт, паспорт бізнесу, Instagram</small></span><em>3 · 11 хв</em></button></li><li><button class="mp" type="button" data-jump="11" style="--c:#38bdf8"><i>5</i><span><b>Запуск</b><small>План, дозволи, конектори і підсумок</small></span><em>3 · 9 хв</em></button></li></ol>
+  <div class="mpf"><img src="/ai/baza/ivan-face.jpg" alt="Іван Первой" width="96" height="96" loading="lazy"><span><b>Веде Іван Первой</b>Показую на бізнесі своєї дружини</span></div>
+ </div>
 </section>
 <section class="res">
  <div><h2>Що буде у вас наприкінці</h2><p>Чотири речі, з якими Claude перестає бути чатом і стає помічником, що знає ваш бізнес.</p></div>
@@ -313,6 +329,7 @@ P.forEach(bindYt);
 I.forEach(i=>i.onclick=()=>show(i.dataset.n,!wide()||ST.getBoundingClientRect().top<0));
 document.querySelectorAll('.dn').forEach(b=>b.onclick=()=>{const n=b.dataset.n;done=done.includes(n)?done.filter(x=>x!==n):[...done,n];save();upd()});
 document.querySelectorAll('.nx[data-go]').forEach(b=>b.onclick=()=>{const p=b.closest('.les').dataset.n;if(!done.includes(p)){done.push(p);save()}upd();show(b.dataset.go,true)});
+document.querySelectorAll('.mp').forEach(b=>b.onclick=()=>show(b.dataset.jump,true));
 document.querySelectorAll('[data-start]').forEach(b=>b.onclick=ev=>{const n=document.getElementById('goBtn').dataset.n;if(n==='gotovo')return;ev.preventDefault();show(n,true);if(b.classList.contains('hv')){const y=document.querySelector('#u'+n+' .yt[data-id]');y&&y.click()}});
 document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(document.getElementById(b.dataset.copy).innerText).then(()=>{b.textContent='Скопійовано';setTimeout(()=>b.textContent='Скопіювати',1800)}));
 document.querySelectorAll('.ready input').forEach((c,i)=>{c.checked=localStorage.getItem('baza'+i)==='1';c.onchange=()=>localStorage.setItem('baza'+i,c.checked?'1':'0')});
