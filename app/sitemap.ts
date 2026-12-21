@@ -34,6 +34,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: priorityFor(path),
   }));
 
+  // Статичні сторінки з public/ai: курс і консультація.
+  const aiEntries: MetadataRoute.Sitemap = ["/ai", "/ai/baza"].map((path) => ({
+    url: `${SITE_URL}${path}`,
+    lastModified: new Date("2026-12-21"),
+    changeFrequency: "monthly",
+    priority: 0.95,
+  }));
+
   const postEntries: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,
     lastModified: new Date(post.publishedAt),
@@ -41,5 +49,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  return [...staticEntries, ...postEntries];
+  return [...staticEntries, ...aiEntries, ...postEntries];
 }
