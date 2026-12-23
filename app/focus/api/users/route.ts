@@ -4,6 +4,7 @@ import { storageReady } from "../../store";
 /** Керування учнями (лише admin): список, додати/скинути пароль, видалити. */
 export const dynamic = "force-dynamic";
 const err = (m: string, status: number) => Response.json({ error: m }, { status, headers: NOINDEX });
+const MIN_STUDENT = 6;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 async function admin(request: Request) {
@@ -13,32 +14,54 @@ async function admin(request: Request) {
 
 export async function GET(request: Request) {
   if (!(await admin(request))) return err("Немає доступу", 403);
-  const list = (await loadStudents(true)).map((s) => ({ email: s.email, name: s.name, track: normTrack(s.track), partner: Boolean(s.partner), createdAt: s.createdAt }));
+  const list = (await loadStudents(true)).map((s) => ({ email: s.email, name: s.name, track: normTrack(s.track), partner: Boolean(s.partner), cohort: s.cohort ?? null, createdAt: s.createdAt }));
   return Response.json({ students: list }, { headers: NOINDEX });
 }
 
 /**
  * { email, name?, track?, password?, reset? }:
  *  • нового учня створює з паролем (заданим або згенерованим; повертається один раз);
+ *  • { bulk:[{email,name}], password, cohort } додає кількох одним записом; наявним пароль не чіпає, лише ставить потік.
  *  • існуючому змінює ім'я/напрям без зміни пароля, а пароль скидає лише з password або reset:true.
  */
 export async function POST(request: Request) {
   if (!(await admin(request))) return err("Немає доступу", 403);
   if (!storageReady()) return err("Сховище не підключене", 503);
-  const body = (await request.json().catch(() => ({}))) as { email?: string; name?: string; password?: string; track?: string; reset?: boolean; partner?: boolean };
+  const body = (await request.json().catch(() => ({}))) as { email?: string; name?: string; password?: string; track?: string; reset?: boolean; partner?: boolean; cohort?: number | null; bulk?: { email?: string; name?: string }[] };
+  const cohort = body.cohort === 1 || body.cohort === 2 ? body.cohort : undefined;
+  if (Array.isArray(body.bulk)) {
+    const password = String(body.password ?? "").trim();
+    if (password.length < MIN_STUDENT) return err(`Пароль має бути не коротший за ${MIN_STUDENT} символів`, 400);
+    let list = await loadStudents(true);
+    const added: string[] = [], kept: string[] = [], bad: string[] = [];
+    for (const row of body.bulk.slice(0, 50)) {
+      const mail = String(row.email ?? "").trim().toLowerCase();
+      if (!EMAIL.test(mail)) { bad.push(mail); continue; }
+      const prev = list.find((s) => s.email === mail);
+      if (prev) { kept.push(mail); if (cohort) list = list.map((s) => (s.email === mail ? { ...s, cohort } : s)); continue; }
+      list = [...list, { ...makeStudent(mail, String(row.name ?? "").trim() || mail.split("@")[0], password), ...(cohort ? { cohort } : {}) }];
+      added.push(mail);
+    }
+    await saveStudents(list);
+    return Response.json({ ok: true, added, kept, bad }, { headers: NOINDEX });
+  }
   const email = String(body.email ?? "").trim().toLowerCase();
   if (!EMAIL.test(email)) return err("Невірна пошта", 400);
   const students = await loadStudents(true);
   const old = students.find((s) => s.email === email);
   const name = String(body.name ?? "").trim() || old?.name || email.split("@")[0];
   const track = normTrack(body.track ?? old?.track);
+  const stream = body.cohort === undefined ? old?.cohort : cohort;
   if (old && !body.password && !body.reset) {
-    await saveStudents(students.map((s) => (s.email === email ? { ...s, name, track, ...(body.partner !== undefined ? { partner: body.partner || undefined } : {}) } : s)));
+    await saveStudents(students.map((s) => (s.email === email ? { ...s, name, track, cohort: stream, ...(body.partner !== undefined ? { partner: body.partner || undefined } : {}) } : s)));
     return Response.json({ ok: true, email, name, track }, { headers: NOINDEX });
   }
   const password = String(body.password ?? "").trim() || newPassword();
-  if (password.length < 8) return err("Пароль має бути не коротший за 8 символів", 400);
-  const next = makeStudent(email, name, password, track, body.partner ?? old?.partner ?? false);
+  const partner = body.partner ?? old?.partner ?? false;
+  // партнер пише в стан власника, тому йому довший пароль
+  const min = partner ? 8 : MIN_STUDENT;
+  if (password.length < min) return err(`Пароль має бути не коротший за ${min} символів`, 400);
+  const next = { ...makeStudent(email, name, password, track, partner), ...(stream ? { cohort: stream } : {}) };
   await saveStudents([...students.filter((s) => s.email !== email), old ? { ...next, createdAt: old.createdAt } : next]);
   return Response.json({ ok: true, email, name, track, password }, { headers: NOINDEX });
 }

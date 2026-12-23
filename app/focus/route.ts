@@ -62,6 +62,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .menu{position:absolute;right:0;top:calc(100% + 6px);min-width:260px;max-width:90vw;max-height:70vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 8px 28px rgba(0,0,0,.35);display:grid;gap:2px}
 .menu button{border:0;text-align:left;width:100%;border-radius:8px;display:grid;gap:0}
 .menu button:hover{background:rgba(223,255,60,.1)}
+.menu small.grp{padding:8px 11px 2px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
 .menu small{color:var(--muted);font-size:12px}
 .view{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 12px;background:var(--accent);color:#14160a;font-weight:600;font-size:13.5px}
 .view button{border-color:#14160a;color:#14160a;font-weight:600}
@@ -77,6 +78,7 @@ iframe{flex:1;width:100%;border:0;background:#fff}
   <div class="right">
     <button type="button" id="stuBtn" aria-haspopup="true" aria-expanded="false" hidden>Роботи учнів ▾</button>
     <div class="menu" id="stuMenu" hidden></div>
+    <a class="btn" href="/focus/talks">Розмови з людьми</a>
     <a class="btn link" id="adm" href="/focus/admin" hidden>Керувати учнями</a>
     <span class="who" id="who"></span>
     <a class="btn link" href="/focus?logout=1">Вийти</a>
@@ -135,7 +137,7 @@ iframe{flex:1;width:100%;border:0;background:#fff}
     S.admin=d.me.role==='admin'; S.books=d.books.filter(function(b){ return S.admin || b.main || b.example; }); S.students=d.students||[]; $('who').textContent=d.me.name||d.me.email;
     if(d.me.role==='admin'){ $('adm').hidden=!!d.me.partner;
       if(S.students.length){ $('stuBtn').hidden=false; var m=$('stuMenu');
-        S.students.forEach(function(s){ var b=el('button',''); b.type='button'; b.appendChild(el('span','',s.name)); b.appendChild(el('small','',s.email+' · '+(s.track==='career'?'Старт карʼєри':'Власна справа'))); b.onclick=function(){ openAs(s); }; m.appendChild(b); }); } }
+        var last=null; S.students.slice().sort(function(a,b){return (a.cohort||9)-(b.cohort||9)}).forEach(function(s){ var g=s.cohort?'Потік '+s.cohort:'Без потоку'; if(g!==last){ last=g; m.appendChild(el('small','grp',g)); } var b=el('button',''); b.type='button'; b.appendChild(el('span','',s.name)); b.appendChild(el('small','',s.email+' · '+(s.track==='career'?'Старт карʼєри':'Власна справа'))); b.onclick=function(){ openAs(s); }; m.appendChild(b); }); } }
     var n={}; try{ n=JSON.parse(localStorage.getItem('focus_nav')||'{}'); }catch(e){}
     var h=(location.hash||'').slice(1);
     var vis=visible(), pick=vis.filter(function(x){return x.id===(h||n.b)})[0]||vis[0]||{}; S.b=pick.id||null; S.biz=pick.biz||null; S.last=n.last||{};
@@ -170,6 +172,6 @@ export async function POST(request: Request) {
   }
   return new Response(null, {
     status: 303,
-    headers: { ...NOINDEX, Location: "/focus", "Set-Cookie": `${COOKIE}=${await makeSession(me.email)}; Path=/focus; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax` },
+    headers: { ...NOINDEX, Location: me.role === "student" ? "/focus/talks" : "/focus", "Set-Cookie": `${COOKIE}=${await makeSession(me.email)}; Path=/focus; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax` },
   });
 }

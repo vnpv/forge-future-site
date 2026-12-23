@@ -26,5 +26,5 @@ export async function GET(request: Request) {
     hasAdmin: Boolean(b.files.admin),
     hasStudent: Boolean(b.files.student || b.files["student-career"]),
   }));
-  return Response.json({ me, books, students: students.map((s) => ({ email: s.email, name: s.name, track: s.track ?? "business" })) }, { headers: NOINDEX });
+  return Response.json({ me, books, students: students.map((s) => ({ email: s.email, name: s.name, track: s.track ?? "business", cohort: s.cohort ?? null })) }, { headers: NOINDEX });
 }
