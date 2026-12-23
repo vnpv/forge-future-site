@@ -4,7 +4,7 @@ import { storageReady, writeText } from "../../store";
 
 /**
  * Завантаження/оновлення воркбука скриптом (без деплою):
- *   PUT /focus/api/doc?b=<id>&v=admin|student|example|student-career|example-career[&title=…][&order=N]
+ *   PUT /focus/api/doc?b=<id>&v=admin|student|example|student-career|example-career[&title=…][&order=N][&biz=<назва бізнесу>]
  * з заголовком Authorization: Bearer <MIDGARD_INGEST_KEY>, тіло — HTML.
  * Новий b додає воркбук у список. Старий формат ?n=1|2|3 теж працює (= admin-версія).
  */
@@ -45,6 +45,7 @@ export async function PUT(request: Request) {
   }
   if (q.get("title")) book.title = q.get("title")!;
   if (q.get("order")) book.order = Number(q.get("order")) || book.order;
+  if (q.get("biz")) book.biz = q.get("biz")!.slice(0, 40);
   const path = book.files[v] ?? `focus/books/${b}-${v}.html`;
   book.files[v] = path;
   await writeText(path, html, "text/html; charset=utf-8");

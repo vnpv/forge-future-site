@@ -1,5 +1,5 @@
 import { NOINDEX, currentUser, loadStudents } from "../../auth";
-import { fileFor, loadBooks } from "../../books";
+import { bizOf, canSee, fileFor, loadBooks } from "../../books";
 import { StoreError } from "../../store";
 
 /** Список воркбуків для поточного користувача (+ учні для admin). */
@@ -17,8 +17,9 @@ export async function GET(request: Request) {
     if (e instanceof StoreError) return Response.json({ error: "Сховище тимчасово недоступне. Дані не втрачено." }, { status: 503, headers: NOINDEX });
     throw e;
   }
-  const books = all.map((b) => ({
+  const books = all.filter((b) => canSee(b, me)).map((b) => ({
     id: b.id,
+    biz: bizOf(b),
     title: b.title,
     main: Boolean(fileFor(b, me.role, "main", me.track)),
     example: Boolean(fileFor(b, me.role, "example", me.track)),

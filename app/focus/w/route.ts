@@ -1,5 +1,5 @@
 import { NOINDEX, currentUser, loadStudents, normTrack, statePath, userKey } from "../auth";
-import { BOOK_ID, fileFor, loadBooks } from "../books";
+import { BOOK_ID, HOME_BIZ, bizOf, canSee, fileFor, loadBooks } from "../books";
 import { StoreError, readText, storageReady } from "../store";
 
 /**
@@ -274,6 +274,7 @@ export async function GET(request: Request) {
     if (e instanceof StoreError) return new Response("Сховище тимчасово недоступне. Дані не втрачено. Спробуйте за кілька хвилин.", { status: 503, headers: { ...NOINDEX, "Content-Type": "text/plain; charset=utf-8" } });
     throw e;
   }
+  if (book && !canSee(book, me)) return new Response("Невідомий воркбук", { status: 404, headers: NOINDEX });
   // Для режиму «перегляд учня» показуємо ту версію, що бачить учень (а якщо її немає — шаблон власника)
   const asTrack = as ? normTrack((await loadStudents()).find((s) => s.email === as.toLowerCase())?.track) : "business";
   const file = book ? (as ? (fileFor(book, "student", "main", asTrack) ?? fileFor(book, "admin", "main")) : fileFor(book, me.role, v, me.track)) : null;
@@ -291,6 +292,6 @@ export async function GET(request: Request) {
   const withComments = as ? me.role === "admin" : me.role === "student" && v === "main";
   const shim = SHIM({ b, v, as, u: userKey(me.email) }) + (withComments ? COMMENTS({ b, as, admin: Boolean(as) && !me.partner }) : "");
   const page = html.includes("<head>") ? html.replace("<head>", () => "<head>" + shim) : shim + html;
-  const themed = me.role === "admin" && !as && page.includes("</head>") ? page.replace("</head>", () => THEME + "</head>") : page;
+  const themed = me.role === "admin" && !as && (!book || bizOf(book) === HOME_BIZ) && page.includes("</head>") ? page.replace("</head>", () => THEME + "</head>") : page;
   return new Response(themed, { headers: { ...NOINDEX, "Content-Type": "text/html; charset=utf-8" } });
 }

@@ -48,6 +48,11 @@ header{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1p
 .brand{font-weight:700;letter-spacing:.06em;margin-right:4px}
 .tabs,.seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg{padding-left:8px;border-left:1px solid var(--line)}
+.biz{display:flex;gap:0;border:1px solid var(--line);border-radius:10px;padding:2px;margin-right:4px}
+.biz button{border:0;border-radius:8px;font-weight:600;padding:6px 12px}
+.biz button[aria-current="true"]{background:var(--ink);color:var(--bg)}
+.biz button.alt[aria-current="true"]{background:#e8702a;color:#14100c}
+@media(max-width:760px){.tabs{flex-wrap:nowrap;overflow-x:auto;width:100%;order:5}.tabs button{white-space:nowrap}}
 button,.btn{font:inherit;font-size:14px;padding:6px 11px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
 button[aria-current="true"]{border-color:var(--accent);background:rgba(223,255,60,.14)}
 button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -66,6 +71,7 @@ iframe{flex:1;width:100%;border:0;background:#fff}
 </style></head><body>
 <header>
   <span class="brand">FOCUS</span>
+  <div class="biz" id="biz" role="group" aria-label="Бізнес" hidden></div>
   <nav class="tabs" id="tabs" aria-label="Воркбуки"></nav>
   <div class="seg" id="seg" aria-label="Версія"></div>
   <div class="right">
@@ -80,19 +86,29 @@ iframe{flex:1;width:100%;border:0;background:#fff}
 <main><iframe id="book" title="Воркбук" hidden></iframe><div class="empty" id="empty" hidden></div></main>
 <script>
 (function(){
-  var S={books:[],students:[],b:null,v:'main',as:null,admin:false}, $=function(i){return document.getElementById(i)};
-  function save(){ try{ localStorage.setItem('focus_nav',JSON.stringify({b:S.b,v:S.v})); }catch(e){} }
+  var S={books:[],students:[],b:null,v:'main',as:null,admin:false,biz:null,last:{}}, $=function(i){return document.getElementById(i)};
+  function save(){ try{ localStorage.setItem('focus_nav',JSON.stringify({b:S.b,v:S.v,biz:S.biz,last:S.last})); }catch(e){} }
   function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!==undefined) e.textContent=x; return e; }
   function visible(){
     // власнику: свої воркбуки; у режимі «Роботи учнів» — ті, що бачать учні
     return S.books.filter(function(b){ return S.admin ? (S.as ? b.hasStudent : b.hasAdmin) : true; });
   }
+  function bizList(){ var o=[]; visible().forEach(function(b){ if(b.biz && o.indexOf(b.biz)<0) o.push(b.biz); }); return o; }
+  function renderBiz(){
+    // перемикач бізнесів: лише коли їх більше одного (партнери й учні його не бачать)
+    var box=$('biz'), all=S.as?[]:bizList(); box.innerHTML=''; box.hidden=all.length<2;
+    if(all.length && all.indexOf(S.biz)<0) S.biz=all[0];
+    all.forEach(function(n,i){ var t=el('button',i?'alt':'',n); t.type='button'; if(n===S.biz) t.setAttribute('aria-current','true');
+      t.onclick=function(){ if(S.biz===n) return; S.biz=n; S.v='main'; S.b=S.last[n]||null; render(); }; box.appendChild(t); });
+  }
   function render(){
     var tabs=$('tabs'); tabs.innerHTML='';
-    var list=visible();
+    renderBiz();
+    var list=visible().filter(function(b){ return S.as || !S.biz || b.biz===S.biz; });
     if(list.length && !list.some(function(b){return b.id===S.b})) S.b=list[0].id;
     list.forEach(function(bk){ var t=el('button','',bk.title); t.type='button';
       if(bk.id===S.b) t.setAttribute('aria-current','true'); t.onclick=function(){ S.b=bk.id; S.v='main'; render(); }; tabs.appendChild(t); });
+    var on=tabs.querySelector('[aria-current]'); if(on) tabs.scrollLeft=on.offsetLeft-tabs.offsetLeft-20;
     var cur=list.filter(function(x){return x.id===S.b})[0], seg=$('seg'); seg.innerHTML='';
     if(cur && cur.example && !S.as){ [['main','Мій воркбук'],['example','Приклад']].forEach(function(p){ var t=el('button','',p[1]); t.type='button';
       if(S.v===p[0]) t.setAttribute('aria-current','true'); t.onclick=function(){ S.v=p[0]; render(); }; seg.appendChild(t); }); }
@@ -105,6 +121,7 @@ iframe{flex:1;width:100%;border:0;background:#fff}
     em.hidden=true; f.hidden=false;
     var src='/focus/w?b='+encodeURIComponent(cur.id)+'&v='+S.v+(S.as?'&as='+encodeURIComponent(S.as.email):'');
     if(f.getAttribute('data-src')!==src){ f.setAttribute('data-src',src); f.src=src; }
+    if(!S.as && S.biz) S.last[S.biz]=cur.id;
     save();
   }
   function closeMenu(){ $('stuMenu').hidden=true; $('stuBtn').setAttribute('aria-expanded','false'); }
@@ -121,7 +138,7 @@ iframe{flex:1;width:100%;border:0;background:#fff}
         S.students.forEach(function(s){ var b=el('button',''); b.type='button'; b.appendChild(el('span','',s.name)); b.appendChild(el('small','',s.email+' · '+(s.track==='career'?'Старт карʼєри':'Власна справа'))); b.onclick=function(){ openAs(s); }; m.appendChild(b); }); } }
     var n={}; try{ n=JSON.parse(localStorage.getItem('focus_nav')||'{}'); }catch(e){}
     var h=(location.hash||'').slice(1);
-    var vis=visible(); S.b=(vis.filter(function(x){return x.id===(h||n.b)})[0]||vis[0]||{}).id||null;
+    var vis=visible(), pick=vis.filter(function(x){return x.id===(h||n.b)})[0]||vis[0]||{}; S.b=pick.id||null; S.biz=pick.biz||null; S.last=n.last||{};
     render();
   }).catch(function(){ var em=$('empty'); em.hidden=false; em.textContent='Не вдалося завантажити список воркбуків.'; });
 })();

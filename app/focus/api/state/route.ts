@@ -1,5 +1,5 @@
 import { NOINDEX, currentUser, stateOwner, statePath } from "../../auth";
-import { BOOK_ID, LEGACY_N } from "../../books";
+import { BOOK_ID, LEGACY_N, canSee, loadBooks } from "../../books";
 import { StoreError, ownCached, readText, storageReady, writeText } from "../../store";
 
 /**
@@ -14,6 +14,13 @@ function parse(url: URL) {
   const b = url.searchParams.get("b") ?? "";
   const v = url.searchParams.get("v") === "example" ? "example" : "main";
   return { b, v, as: (url.searchParams.get("as") ?? "").toLowerCase() };
+}
+
+/** Воркбуки інших бізнесів (Blacksmith тощо) відкриті лише власнику: партнер ділить з ним стан, тому перевіряємо і тут. */
+async function hidden(b: string, me: { role: string; partner?: boolean }) {
+  if (me.role === "admin" && !me.partner) return false;
+  const book = (await loadBooks()).find((x) => x.id === b);
+  return Boolean(book && !canSee(book, me));
 }
 
 type Stored = { rev: number; data: Record<string, string> };
@@ -42,6 +49,7 @@ export async function GET(request: Request) {
   if (!storageReady()) return withRev({}, 0);
   const target = as || stateOwner(me);
   try {
+    if (await hidden(b, me)) return err("Невідомий воркбук", 404);
     let text = await readText(statePath(target, b, v), true);
     // Перенесення зі старої схеми (до акаунтів): стан власника лежав у focus/state/<n>.json
     if (text === null && me.role === "admin" && !me.partner && !as && v === "main" && LEGACY_N[b]) text = await readText(`focus/state/${LEGACY_N[b]}.json`, true);
@@ -70,6 +78,7 @@ export async function PUT(request: Request) {
   // Оптимістична версія: якщо стан змінили деінде (інша вкладка/пристрій), не перезаписуємо мовчки
   const path = statePath(stateOwner(me), b, v);
   try {
+    if (await hidden(b, me)) return err("Невідомий воркбук", 404);
     // власний недавній запис цього інстансу береться з пам'яті (без читання з Blob)
     const cached = ownCached(path);
     const cur = unpack(cached !== undefined ? cached : await readText(path, true));
