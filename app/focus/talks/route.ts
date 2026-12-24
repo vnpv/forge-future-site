@@ -67,13 +67,17 @@ details>div{display:grid;gap:10px;margin-top:10px}
 .ex ul{margin:4px 0 0;padding-left:20px}
 .save{position:fixed;right:12px;bottom:12px;display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 14px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.4);max-width:calc(100vw - 24px)}
 .view{background:var(--accent);color:#0c1a18;font-weight:700;border-radius:10px;padding:9px 12px}
+.embed .top{display:none}
 `;
 
 const JS = String.raw`
 (function(){
 var DEADLINE='субота 26.12, 11:00';
 var $=function(i){return document.getElementById(i)};
-var AS=(new URLSearchParams(location.search).get('as')||'').toLowerCase();
+var Q=new URLSearchParams(location.search);
+var AS=(Q.get('as')||'').toLowerCase();
+var EMBED=Q.has('embed');
+if(EMBED) document.documentElement.className='embed';
 var URL_='/focus/api/state?b=talks&v=main'+(AS?'&as='+encodeURIComponent(AS):'');
 var S={me:null,talks:[],tab:'ex',rev:0,dirty:false,busy:false,blocked:false,loaded:false}, timer=null, LK='';
 
@@ -218,13 +222,13 @@ Promise.all([fetch('/focus/api/books',{credentials:'same-origin'}).then(function
   try{ S.talks=JSON.parse(a[1].talks||'[]'); }catch(e){ S.talks=[]; }
   if(!AS){ try{ var l=JSON.parse(localStorage.getItem(LK)||'null'); if(l&&l.dirty&&l.rev===S.rev){ S.talks=l.talks; S.dirty=true; timer=setTimeout(save,2000); } }catch(e){} }
   $('who').textContent=d.me.name||d.me.email;
-  if(d.me.role==='admin'&&(d.students||[]).length){
+  if(!EMBED&&d.me.role==='admin'&&(d.students||[]).length){
     var sel=$('pick'); sel.hidden=false; sel.appendChild(el('option',{value:'',text:'Мої розмови'}));
     [1,2,null].forEach(function(c){ var list=d.students.filter(function(s){return (s.cohort||null)===c}); if(!list.length) return;
       sel.appendChild(el('optgroup',{label:c?'Потік '+c:'Без потоку'},list.map(function(s){ return el('option',{value:s.email,text:s.name}); }))); });
     sel.value=AS; sel.onchange=function(){ location.href='/focus/talks'+(sel.value?'?as='+encodeURIComponent(sel.value):''); };
   }
-  if(AS){ var who=(d.students||[]).filter(function(s){return s.email===AS})[0]; var v=$('view'); v.hidden=false; v.textContent='Перегляд: '+(who?who.name:AS)+', лише читання'; $('save').hidden=true; if(S.talks.length) S.tab=S.talks[0].id; }
+  if(AS){ var who=(d.students||[]).filter(function(s){return s.email===AS})[0]; var v=$('view'); v.hidden=EMBED; v.textContent='Перегляд: '+(who?who.name:AS)+', лише читання'; $('save').hidden=true; if(S.talks.length) S.tab=S.talks[0].id; }
   else if(S.talks.length) S.tab=S.talks[0].id;
   $('deadline').textContent=DEADLINE;
   render();
@@ -267,5 +271,8 @@ const PAGE = `<!doctype html><html lang="uk"><head><meta charset="utf-8">
 export async function GET(request: Request) {
   const me = await currentUser(request);
   if (!me) return new Response(null, { status: 303, headers: { ...NOINDEX, Location: "/focus" } });
+  // окремої сторінки немає: розмови відкриваються вкладкою всередині кабінету /focus
+  if (!new URL(request.url).searchParams.has("embed"))
+    return new Response(null, { status: 303, headers: { ...NOINDEX, Location: "/focus#talks" } });
   return new Response(PAGE, { headers: { ...NOINDEX, "Content-Type": "text/html; charset=utf-8" } });
 }

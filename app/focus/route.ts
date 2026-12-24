@@ -78,7 +78,6 @@ iframe{flex:1;width:100%;border:0;background:#fff}
   <div class="right">
     <button type="button" id="stuBtn" aria-haspopup="true" aria-expanded="false" hidden>Роботи учнів ▾</button>
     <div class="menu" id="stuMenu" hidden></div>
-    <a class="btn" href="/focus/talks">Розмови з людьми</a>
     <a class="btn link" id="adm" href="/focus/admin" hidden>Керувати учнями</a>
     <span class="who" id="who"></span>
     <a class="btn link" href="/focus?logout=1">Вийти</a>
@@ -121,7 +120,8 @@ iframe{flex:1;width:100%;border:0;background:#fff}
     if(!cur){ f.hidden=true; em.hidden=false; em.textContent='Воркбуків поки немає.'; return; }
     if(!S.as && S.v==='main' && !cur.main){ f.hidden=true; em.hidden=false; em.textContent='Цей воркбук ще готується.'; return; }
     em.hidden=true; f.hidden=false;
-    var src='/focus/w?b='+encodeURIComponent(cur.id)+'&v='+S.v+(S.as?'&as='+encodeURIComponent(S.as.email):'');
+    var as=S.as?'&as='+encodeURIComponent(S.as.email):'';
+    var src=cur.id==='talks'?'/focus/talks?embed=1'+as:'/focus/w?b='+encodeURIComponent(cur.id)+'&v='+S.v+as;
     if(f.getAttribute('data-src')!==src){ f.setAttribute('data-src',src); f.src=src; }
     if(!S.as && S.biz) S.last[S.biz]=cur.id;
     save();
@@ -134,13 +134,13 @@ iframe{flex:1;width:100%;border:0;background:#fff}
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeMenu(); });
   fetch('/focus/api/books',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){
     if(d.error && !d.me){ if(/недоступне/.test(d.error)){ var em=$('empty'); em.hidden=false; em.textContent=d.error; return; } location.reload(); return; }
-    S.admin=d.me.role==='admin'; S.books=d.books.filter(function(b){ return S.admin || b.main || b.example; }); S.students=d.students||[]; $('who').textContent=d.me.name||d.me.email;
+    S.admin=d.me.role==='admin'; S.books=d.books.filter(function(b){ return S.admin || b.main || b.example; }); S.students=d.students||[]; S.books.unshift({id:'talks',title:'Розмови з людьми',biz:'Forge Future',main:true,hasAdmin:true,hasStudent:true}); $('who').textContent=d.me.name||d.me.email;
     if(d.me.role==='admin'){ $('adm').hidden=!!d.me.partner;
       if(S.students.length){ $('stuBtn').hidden=false; var m=$('stuMenu');
         var last=null; S.students.slice().sort(function(a,b){return (a.cohort||9)-(b.cohort||9)}).forEach(function(s){ var g=s.cohort?'Потік '+s.cohort:'Без потоку'; if(g!==last){ last=g; m.appendChild(el('small','grp',g)); } var b=el('button',''); b.type='button'; b.appendChild(el('span','',s.name)); b.appendChild(el('small','',s.email+' · '+(s.track==='career'?'Старт карʼєри':'Власна справа'))); b.onclick=function(){ openAs(s); }; m.appendChild(b); }); } }
     var n={}; try{ n=JSON.parse(localStorage.getItem('focus_nav')||'{}'); }catch(e){}
     var h=(location.hash||'').slice(1);
-    var vis=visible(), pick=vis.filter(function(x){return x.id===(h||n.b)})[0]||vis[0]||{}; S.b=pick.id||null; S.biz=pick.biz||null; S.last=n.last||{};
+    var vis=visible(), pick=vis.filter(function(x){return x.id===(h||n.b)})[0]||vis.filter(function(x){return x.id==='talks'})[0]||vis[0]||{}; S.b=pick.id||null; S.biz=pick.biz||null; S.last=n.last||{};
     render();
   }).catch(function(){ var em=$('empty'); em.hidden=false; em.textContent='Не вдалося завантажити список воркбуків.'; });
 })();
@@ -172,6 +172,6 @@ export async function POST(request: Request) {
   }
   return new Response(null, {
     status: 303,
-    headers: { ...NOINDEX, Location: me.role === "student" ? "/focus/talks" : "/focus", "Set-Cookie": `${COOKIE}=${await makeSession(me.email)}; Path=/focus; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax` },
+    headers: { ...NOINDEX, Location: "/focus", "Set-Cookie": `${COOKIE}=${await makeSession(me.email)}; Path=/focus; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax` },
   });
 }
