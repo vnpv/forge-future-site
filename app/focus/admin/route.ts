@@ -23,13 +23,17 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;p
 code{background:var(--bg);padding:2px 6px;border-radius:6px}
 </style></head><body><main>
 <div><a href="/focus">← До воркбуків</a><h1>Учні</h1></div>
+<section class="card"><b>Один пароль для всіх учнів</b>
+<span style="color:var(--muted);font-size:13px">Замінить паролі всіх учнів і стане паролем для нових. Партнерів і власника не чіпає.</span>
+<form id="all"><label>Пароль (від 6 символів)<input name="password" autocomplete="new-password" required minlength="6"></label>
+<button type="submit">Задати всім учням</button></form></section>
 <section class="card"><b>Додати учня або скинути пароль</b>
 <form id="f"><label>Пошта<input name="email" type="email" required></label>
 <label>Ім'я<input name="name" placeholder="Як звати"></label>
 <label>Напрям
 <select name="track"><option value="business">Власна справа (свій проєкт чи бізнес)</option><option value="career">Старт кар'єри (портфоліо для першої роботи)</option></select></label>
 <label>Потік<select name="cohort"><option value="2">Потік 2</option><option value="1">Потік 1</option><option value="">Без потоку</option></select></label>
-<label>Пароль (порожньо = згенерувати)<input name="password" autocomplete="new-password"></label>
+<label>Пароль (порожньо = спільний)<input name="password" autocomplete="new-password"></label>
 <button type="submit">Зберегти</button></form>
 <div id="msg" hidden></div></section>
 <section class="card"><b>Додати кількох одразу</b>
@@ -37,7 +41,7 @@ code{background:var(--bg);padding:2px 6px;border-radius:6px}
 <form id="bulk" style="grid-template-columns:1fr">
 <label>Список<textarea name="list" rows="6" required placeholder="Полина polina@example.com" style="font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%"></textarea></label>
 <label>Потік<select name="cohort"><option value="1">Потік 1</option><option value="2">Потік 2</option></select></label>
-<label>Пароль для нових (від 6 символів)<input name="password" autocomplete="new-password" required minlength="6"></label>
+<label>Пароль для нових (порожньо = спільний)<input name="password" autocomplete="new-password" minlength="6"></label>
 <button type="submit">Створити акаунти</button></form></section>
 <section class="card"><b>Список</b><div style="overflow-x:auto"><table><thead><tr><th>Ім'я</th><th>Пошта</th><th>Потік</th><th>Напрям</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
 <span style="color:var(--muted);font-size:13px">Роботи учня: на головній сторінці вибери його зі списку «Учень».</span></section>
@@ -57,6 +61,11 @@ function load(){ fetch('/focus/api/users',{credentials:'same-origin'}).then(func
   document.querySelectorAll('[data-reset]').forEach(function(b){ b.onclick=function(){ if(!confirm('Видати новий пароль для '+b.dataset.reset+'? Старий перестане працювати.')) return;
     post({email:b.dataset.reset,reset:true}).then(function(d){ if(d.error) show(d.error,true); else show('Новий пароль для '+d.email+': '+d.password+' (покажу лише зараз)'); }); }; });
 }); }
+$('all').onsubmit=function(e){ e.preventDefault(); var fd=new FormData(e.target);
+  if(!confirm('Замінити паролі всіх учнів? Старі перестануть працювати.')) return;
+  post({setAll:true,password:fd.get('password')}).then(function(d){
+    if(d.error){ show(d.error,true); return; }
+    show('Пароль задано для учнів: '+d.changed+'. Нові отримають такий самий.'); e.target.reset(); }); };
 $('f').onsubmit=function(e){ e.preventDefault(); var fd=new FormData(e.target);
   fetch('/focus/api/users',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:fd.get('email'),name:fd.get('name'),track:fd.get('track'),cohort:Number(fd.get('cohort'))||null,password:fd.get('password')})})
     .then(function(r){return r.json()}).then(function(d){
